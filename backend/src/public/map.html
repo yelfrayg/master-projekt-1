@@ -1,16 +1,103 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="./styles/base.css">
-    <link rel="stylesheet" href="./styles/header.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.6/dist/leaflet.css"
-	integrity="sha256-WdbqLCPNz8wdI4pj0sgfro615mrVokisx2mybHOChVA=" crossorigin="anonymous">
-    <title>Karte</title>
-</head>
-<body>
-    <div id="map"></div>
-    <script src="./scripts/map.js" type="module"></script>
-</body>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="stylesheet" href="./styles/base.css" />
+        <link rel="stylesheet" href="./styles/header.css" />
+        <link rel="stylesheet" href="./styles/footer.css" />
+        <link
+            rel="stylesheet"
+            href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        />
+        <link
+            rel="stylesheet"
+            href="https://unpkg.com/maplibre-gl@6.21.0/dist/maplibre-gl.css"
+        />
+        <script type="importmap">
+            {
+                "imports": {
+                    "leaflet": "https://unpkg.com/leaflet@1.9.4/dist/leaflet-src.esm.js",
+                    "maplibre-gl": "https://unpkg.com/maplibre-gl@6.21.0/dist/maplibre-gl.mjs"
+                }
+            }
+        </script>
+        <title>Karte</title>
+    </head>
+    <body>
+        <header class="searchHeader">
+            <span class="heading">
+                <h1>Parkhäuser Wiesbaden</h1>
+            </span>
+            <span class="time">
+                <input type="time" list="timelist" name="time" id="time" step="900" value="12:00" min="19:45"/>
+            </span>
+        </header>
+        <aside class="sidebar" aria-labelledby="parking-title">
+            <div class="sidebar-header">
+                <div>
+                    <h2 id="parking-title">Parkhaus Mauritius</h2>
+                    <p class="parking-address">Kirchgasse, Innenstadt</p>
+                </div>
+                <button class="sidebar-close" type="button" aria-label="Details schließen">×</button>
+            </div>
+
+            <section class="parking-summary">
+                <p class="free-count"><strong>42</strong><span>von 500 Plätzen frei</span></p>
+                <div class="occupancy-bar occupancy-bar-high" role="progressbar">
+                    <span style="width: 92%"></span>
+                </div>
+                <p class="occupancy-label">Fast voll · 92 % belegt</p>
+            </section>
+
+            <!-- <p class="alternative-card">
+                <strong>Alternative:</strong> Parkhaus Coulinstraße hat 260 freie Plätze, ca. 3 Min. zu Fuß.
+            </p> -->
+
+            <section class="nearby-section" aria-labelledby="nearby-title">
+                <h3 id="nearby-title">In der Nähe</h3>
+                <ul class="nearby-list">
+                    <li class="nearby-card">
+                        <div class="nearby-card-heading">
+                            <h4>Parkhaus Schlossplatz</h4>
+                            <span>221 m · 3 Min.</span>
+                        </div>
+                        <p>12 frei</p>
+                        <div class="occupancy-bar occupancy-bar-high" role="progressbar" aria-label="96 Prozent belegt" aria-valuemin="0" aria-valuemax="100" aria-valuenow="96">
+                            <span style="width: 96%"></span>
+                        </div>
+                    </li>
+                    <li class="nearby-card">
+                        <div class="nearby-card-heading">
+                            <h4>Parkhaus Theater</h4>
+                            <span>239 m · 3 Min.</span>
+                        </div>
+                        <p>180 frei</p>
+                        <div class="occupancy-bar" role="progressbar" aria-label="56 Prozent belegt" aria-valuemin="0" aria-valuemax="100" aria-valuenow="56">
+                            <span style="width: 56%"></span>
+                        </div>
+                    </li>
+                    <li class="nearby-card">
+                        <div class="nearby-card-heading">
+                            <h4>Parkhaus Coulinstraße</h4>
+                            <span>255 m · 3 Min.</span>
+                        </div>
+                        <p>260 frei</p>
+                        <div class="occupancy-bar" role="progressbar" aria-label="56 Prozent belegt" aria-valuemin="0" aria-valuemax="100" aria-valuenow="56">
+                            <span style="width: 56%"></span>
+                        </div>
+                    </li>
+                </ul>
+            </section>
+        </aside>
+        <footer class="legend">
+            <ul class="legendColor">
+                <li class="color" id="1"><div class="colorBox green"></div><span class="text">weniger als 50%</span></li>
+                <li class="color" id="2"><div class="colorBox orange"></div><span class="text">50% - 80%</span></li>
+                <li class="color" id="3"><div class="colorBox red"></div><span class="text">mehr als 80%</span></li>
+            </ul>
+        </footer>
+        <div id="map"></div>
+        <script src="./scripts/map.js" type="module"></script>
+    </body>
 </html>

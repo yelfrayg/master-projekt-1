@@ -14,6 +14,10 @@ app.use(cors());
 app.use('/', viewsRouter);
 app.use(express.static(path.join(process.cwd(), 'src', 'public')));
 
+app.get('/', (req, res) => {
+  res.render('index', { cartoKey: process.env.CARTO_API_KEY });
+});
+
 app.listen(PORT, () => {
     console.log(`Server is running on port ${PORT}`);
 })
