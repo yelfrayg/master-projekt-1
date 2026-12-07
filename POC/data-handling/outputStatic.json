@@ -1,0 +1,612 @@
+{
+  "d2LogicalModel": {
+    "exchange": {
+      "supplierIdentification": {
+        "country": "de",
+        "nationalIdentifier": "Landeshauptstadt Wiesbaden"
+      }
+    },
+    "payloadPublication": {
+      "publicationTime": "2026-12-07T19:00:47.562153Z",
+      "publicationCreator": {
+        "country": "de",
+        "nationalIdentifier": "Landeshauptstadt Wiesbaden"
+      },
+      "genericPublicationName": "ParkingTablePublication",
+      "genericPublicationExtension": {
+        "parkingTablePublication": {
+          "headerInformation": {
+            "confidentiality": "noRestriction",
+            "informationStatus": "real"
+          },
+          "parkingTable": {
+            "parkingTableVersionTime": "2026-12-07T18:59:41.980Z",
+            "parkingRecord": [
+              {
+                "parkingName": {
+                  "values": {
+                    "value": {
+                      "#text": "TG RMCC",
+                      "@_lang": "de"
+                    }
+                  }
+                },
+                "parkingRecordVersionTime": "2026-12-07T18:59:40.376Z",
+                "parkingNumberOfSpaces": 700,
+                "parkingLocation": {
+                  "pointByCoordinates": {
+                    "pointCoordinates": {
+                      "latitude": 50.075996,
+                      "longitude": 8.244657
+                    }
+                  },
+                  "@_xsi:type": "Point"
+                },
+                "parkingLayout": "underground",
+                "openingTimes": {
+                  "validity": {
+                    "validityStatus": "active",
+                    "validityTimeSpecification": {
+                      "overallStartTime": "2026-01-01T00:00:00Z",
+                      "validPeriod": {
+                        "recurringTimePeriodOfDay": {
+                          "startTimeOfPeriod": "00:00",
+                          "endTimeOfPeriod": "00:00",
+                          "@_xsi:type": "TimePeriodByHour"
+                        }
+                      }
+                    }
+                  }
+                },
+                "urbanParkingSiteType": "offStreetParking",
+                "@_id": "PH01",
+                "@_version": "1796669980",
+                "@_xsi:type": "UrbanParkingSite"
+              },
+              {
+                "parkingName": {
+                  "values": {
+                    "value": {
+                      "#text": "PH Luisenplatz",
+                      "@_lang": "de"
+                    }
+                  }
+                },
+                "parkingRecordVersionTime": "2026-12-06T18:44:31.635Z",
+                "parkingNumberOfSpaces": 292,
+                "parkingLocation": {
+                  "pointByCoordinates": {
+                    "pointCoordinates": {
+                      "latitude": 50.078163,
+                      "longitude": 8.239902
+                    }
+                  },
+                  "@_xsi:type": "Point"
+                },
+                "parkingLayout": "multiStorey",
+                "openingTimes": {
+                  "validity": {
+                    "validityStatus": "active",
+                    "validityTimeSpecification": {
+                      "overallStartTime": "2026-01-01T00:00:00Z",
+                      "validPeriod": {
+                        "recurringTimePeriodOfDay": {
+                          "startTimeOfPeriod": "00:00",
+                          "endTimeOfPeriod": "00:00",
+                          "@_xsi:type": "TimePeriodByHour"
+                        }
+                      }
+                    }
+                  }
+                },
+                "urbanParkingSiteType": "offStreetParking",
+                "@_id": "PH02",
+                "@_version": "1796582671",
+                "@_xsi:type": "UrbanParkingSite"
+              },
+              {
+                "parkingName": {
+                  "values": {
+                    "value": {
+                      "#text": "PH Luisenforum",
+                      "@_lang": "de"
+                    }
+                  }
+                },
+                "parkingRecordVersionTime": "2026-12-07T18:59:41.980Z",
+                "parkingNumberOfSpaces": 800,
+                "parkingLocation": {
+                  "pointByCoordinates": {
+                    "pointCoordinates": {
+                      "latitude": 50.078445,
+                      "longitude": 8.235777
+                    }
+                  },
+                  "@_xsi:type": "Point"
+                },
+                "parkingLayout": "multiStorey",
+                "openingTimes": {
+                  "validity": {
+                    "validityStatus": "active",
+                    "validityTimeSpecification": {
+                      "overallStartTime": "2026-01-01T00:00:00Z",
+                      "validPeriod": {
+                        "recurringTimePeriodOfDay": {
+                          "startTimeOfPeriod": "00:00",
+                          "endTimeOfPeriod": "00:00",
+                          "@_xsi:type": "TimePeriodByHour"
+                        }
+                      }
+                    }
+                  }
+                },
+                "urbanParkingSiteType": "offStreetParking",
+                "@_id": "PH03",
+                "@_version": "1796669981",
+                "@_xsi:type": "UrbanParkingSite"
+              },
+              {
+                "parkingName": {
+                  "values": {
+                    "value": {
+                      "#text": "PH Galeria Kaufhof",
+                      "@_lang": "de"
+                    }
+                  }
+                },
+                "parkingRecordVersionTime": "2026-11-26T02:53:38.562Z",
+                "parkingNumberOfSpaces": 168,
+                "parkingLocation": {
+                  "pointByCoordinates": {
+                    "pointCoordinates": {
+                      "latitude": 50.07926,
+                      "longitude": 8.237386
+                    }
+                  },
+                  "@_xsi:type": "Point"
+                },
+                "parkingLayout": "multiStorey",
+                "openingTimes": {
+                  "validity": {
+                    "validityStatus": "active",
+                    "validityTimeSpecification": {
+                      "overallStartTime": "2026-01-01T00:00:00Z",
+                      "validPeriod": {
+                        "recurringTimePeriodOfDay": {
+                          "startTimeOfPeriod": "00:00",
+                          "endTimeOfPeriod": "00:00",
+                          "@_xsi:type": "TimePeriodByHour"
+                        }
+                      }
+                    }
+                  }
+                },
+                "urbanParkingSiteType": "offStreetParking",
+                "@_id": "PH04",
+                "@_version": "1795661618",
+                "@_xsi:type": "UrbanParkingSite"
+              },
+              {
+                "parkingName": {
+                  "values": {
+                    "value": {
+                      "#text": "PH City I",
+                      "@_lang": "de"
+                    }
+                  }
+                },
+                "parkingRecordVersionTime": "2026-12-07T06:00:00.147Z",
+                "parkingNumberOfSpaces": 0,
+                "parkingLocation": {
+                  "pointByCoordinates": {
+                    "pointCoordinates": {
+                      "latitude": 50.080948,
+                      "longitude": 8.23678
+                    }
+                  },
+                  "@_xsi:type": "Point"
+                },
+                "parkingLayout": "multiStorey",
+                "openingTimes": {
+                  "validity": {
+                    "validityStatus": "active",
+                    "validityTimeSpecification": {
+                      "overallStartTime": "2026-01-01T00:00:00Z",
+                      "validPeriod": {
+                        "recurringTimePeriodOfDay": {
+                          "startTimeOfPeriod": "00:00",
+                          "endTimeOfPeriod": "00:00",
+                          "@_xsi:type": "TimePeriodByHour"
+                        }
+                      }
+                    }
+                  }
+                },
+                "urbanParkingSiteType": "offStreetParking",
+                "@_id": "PH05",
+                "@_version": "1796623200",
+                "@_xsi:type": "UrbanParkingSite"
+              },
+              {
+                "parkingName": {
+                  "values": {
+                    "value": {
+                      "#text": "PH City II",
+                      "@_lang": "de"
+                    }
+                  }
+                },
+                "parkingRecordVersionTime": "2026-12-07T06:00:00.160Z",
+                "parkingNumberOfSpaces": 260,
+                "parkingLocation": {
+                  "pointByCoordinates": {
+                    "pointCoordinates": {
+                      "latitude": 50.082127,
+                      "longitude": 8.235498
+                    }
+                  },
+                  "@_xsi:type": "Point"
+                },
+                "parkingLayout": "multiStorey",
+                "openingTimes": {
+                  "validity": {
+                    "validityStatus": "active",
+                    "validityTimeSpecification": {
+                      "overallStartTime": "2026-01-01T00:00:00Z",
+                      "validPeriod": {
+                        "recurringTimePeriodOfDay": {
+                          "startTimeOfPeriod": "00:00",
+                          "endTimeOfPeriod": "00:00",
+                          "@_xsi:type": "TimePeriodByHour"
+                        }
+                      }
+                    }
+                  }
+                },
+                "urbanParkingSiteType": "offStreetParking",
+                "@_id": "PH06",
+                "@_version": "1796623200",
+                "@_xsi:type": "UrbanParkingSite"
+              },
+              {
+                "parkingName": {
+                  "values": {
+                    "value": {
+                      "#text": "PH Mauritius",
+                      "@_lang": "de"
+                    }
+                  }
+                },
+                "parkingRecordVersionTime": "2026-12-07T06:00:00.710Z",
+                "parkingNumberOfSpaces": 242,
+                "parkingLocation": {
+                  "pointByCoordinates": {
+                    "pointCoordinates": {
+                      "latitude": 50.082363,
+                      "longitude": 8.236582
+                    }
+                  },
+                  "@_xsi:type": "Point"
+                },
+                "parkingLayout": "multiStorey",
+                "openingTimes": {
+                  "validity": {
+                    "validityStatus": "active",
+                    "validityTimeSpecification": {
+                      "overallStartTime": "2026-01-01T00:00:00Z",
+                      "validPeriod": {
+                        "recurringTimePeriodOfDay": {
+                          "startTimeOfPeriod": "00:00",
+                          "endTimeOfPeriod": "00:00",
+                          "@_xsi:type": "TimePeriodByHour"
+                        }
+                      }
+                    }
+                  }
+                },
+                "urbanParkingSiteType": "offStreetParking",
+                "@_id": "PH07",
+                "@_version": "1796623200",
+                "@_xsi:type": "UrbanParkingSite"
+              },
+              {
+                "parkingName": {
+                  "values": {
+                    "value": {
+                      "#text": "PH Coulinstr.",
+                      "@_lang": "de"
+                    }
+                  }
+                },
+                "parkingRecordVersionTime": "2026-12-07T18:59:41.475Z",
+                "parkingNumberOfSpaces": 201,
+                "parkingLocation": {
+                  "pointByCoordinates": {
+                    "pointCoordinates": {
+                      "latitude": 50.083057,
+                      "longitude": 8.237955
+                    }
+                  },
+                  "@_xsi:type": "Point"
+                },
+                "parkingLayout": "multiStorey",
+                "openingTimes": {
+                  "validity": {
+                    "validityStatus": "active",
+                    "validityTimeSpecification": {
+                      "overallStartTime": "2026-01-01T00:00:00Z",
+                      "validPeriod": {
+                        "recurringTimePeriodOfDay": {
+                          "startTimeOfPeriod": "00:00",
+                          "endTimeOfPeriod": "00:00",
+                          "@_xsi:type": "TimePeriodByHour"
+                        }
+                      }
+                    }
+                  }
+                },
+                "urbanParkingSiteType": "offStreetParking",
+                "@_id": "PH08",
+                "@_version": "1796669981",
+                "@_xsi:type": "UrbanParkingSite"
+              },
+              {
+                "parkingName": {
+                  "values": {
+                    "value": {
+                      "#text": "PH Karstadt",
+                      "@_lang": "de"
+                    }
+                  }
+                },
+                "parkingRecordVersionTime": "2026-11-26T02:53:38.562Z",
+                "parkingNumberOfSpaces": 355,
+                "parkingLocation": {
+                  "pointByCoordinates": {
+                    "pointCoordinates": {
+                      "latitude": 50.08108,
+                      "longitude": 8.239243
+                    }
+                  },
+                  "@_xsi:type": "Point"
+                },
+                "parkingLayout": "multiStorey",
+                "openingTimes": {
+                  "validity": {
+                    "validityStatus": "active",
+                    "validityTimeSpecification": {
+                      "overallStartTime": "2026-01-01T00:00:00Z",
+                      "validPeriod": {
+                        "recurringTimePeriodOfDay": {
+                          "startTimeOfPeriod": "00:00",
+                          "endTimeOfPeriod": "00:00",
+                          "@_xsi:type": "TimePeriodByHour"
+                        }
+                      }
+                    }
+                  }
+                },
+                "urbanParkingSiteType": "offStreetParking",
+                "@_id": "PH09",
+                "@_version": "1795661618",
+                "@_xsi:type": "UrbanParkingSite"
+              },
+              {
+                "parkingName": {
+                  "values": {
+                    "value": {
+                      "#text": "PH Markt",
+                      "@_lang": "de"
+                    }
+                  }
+                },
+                "parkingRecordVersionTime": "2026-12-07T18:59:40.879Z",
+                "parkingNumberOfSpaces": 546,
+                "parkingLocation": {
+                  "pointByCoordinates": {
+                    "pointCoordinates": {
+                      "latitude": 50.080723,
+                      "longitude": 8.242568
+                    }
+                  },
+                  "@_xsi:type": "Point"
+                },
+                "parkingLayout": "multiStorey",
+                "openingTimes": {
+                  "validity": {
+                    "validityStatus": "active",
+                    "validityTimeSpecification": {
+                      "overallStartTime": "2026-01-01T00:00:00Z",
+                      "validPeriod": {
+                        "recurringTimePeriodOfDay": {
+                          "startTimeOfPeriod": "00:00",
+                          "endTimeOfPeriod": "00:00",
+                          "@_xsi:type": "TimePeriodByHour"
+                        }
+                      }
+                    }
+                  }
+                },
+                "urbanParkingSiteType": "offStreetParking",
+                "@_id": "PH10",
+                "@_version": "1796669980",
+                "@_xsi:type": "UrbanParkingSite"
+              },
+              {
+                "parkingName": {
+                  "values": {
+                    "value": {
+                      "#text": "PH Theater",
+                      "@_lang": "de"
+                    }
+                  }
+                },
+                "parkingRecordVersionTime": "2026-12-07T18:58:45.893Z",
+                "parkingNumberOfSpaces": 240,
+                "parkingLocation": {
+                  "pointByCoordinates": {
+                    "pointCoordinates": {
+                      "latitude": 50.083298,
+                      "longitude": 8.247885
+                    }
+                  },
+                  "@_xsi:type": "Point"
+                },
+                "parkingLayout": "multiStorey",
+                "openingTimes": {
+                  "validity": {
+                    "validityStatus": "active",
+                    "validityTimeSpecification": {
+                      "overallStartTime": "2026-01-01T00:00:00Z",
+                      "validPeriod": {
+                        "recurringTimePeriodOfDay": {
+                          "startTimeOfPeriod": "00:00",
+                          "endTimeOfPeriod": "00:00",
+                          "@_xsi:type": "TimePeriodByHour"
+                        }
+                      }
+                    }
+                  }
+                },
+                "urbanParkingSiteType": "offStreetParking",
+                "@_id": "PH11",
+                "@_version": "1796669925",
+                "@_xsi:type": "UrbanParkingSite"
+              },
+              {
+                "parkingName": {
+                  "values": {
+                    "value": {
+                      "#text": "PH Kurhaus / Casino",
+                      "@_lang": "de"
+                    }
+                  }
+                },
+                "parkingRecordVersionTime": "2026-12-07T18:58:46.417Z",
+                "parkingNumberOfSpaces": 446,
+                "parkingLocation": {
+                  "pointByCoordinates": {
+                    "pointCoordinates": {
+                      "latitude": 50.084488,
+                      "longitude": 8.245455
+                    }
+                  },
+                  "@_xsi:type": "Point"
+                },
+                "parkingLayout": "multiStorey",
+                "openingTimes": {
+                  "validity": {
+                    "validityStatus": "active",
+                    "validityTimeSpecification": {
+                      "overallStartTime": "2026-01-01T00:00:00Z",
+                      "validPeriod": {
+                        "recurringTimePeriodOfDay": {
+                          "startTimeOfPeriod": "00:00",
+                          "endTimeOfPeriod": "00:00",
+                          "@_xsi:type": "TimePeriodByHour"
+                        }
+                      }
+                    }
+                  }
+                },
+                "urbanParkingSiteType": "offStreetParking",
+                "@_id": "PH12",
+                "@_version": "1796669926",
+                "@_xsi:type": "UrbanParkingSite"
+              },
+              {
+                "parkingName": {
+                  "values": {
+                    "value": {
+                      "#text": "TG Lili",
+                      "@_lang": "de"
+                    }
+                  }
+                },
+                "parkingRecordVersionTime": "2026-12-07T05:30:25.824Z",
+                "parkingNumberOfSpaces": 150,
+                "parkingLocation": {
+                  "pointByCoordinates": {
+                    "pointCoordinates": {
+                      "latitude": 50.0711,
+                      "longitude": 8.241742
+                    }
+                  },
+                  "@_xsi:type": "Point"
+                },
+                "parkingLayout": "underground",
+                "openingTimes": {
+                  "validity": {
+                    "validityStatus": "active",
+                    "validityTimeSpecification": {
+                      "overallStartTime": "2026-01-01T00:00:00Z",
+                      "validPeriod": {
+                        "recurringTimePeriodOfDay": {
+                          "startTimeOfPeriod": "00:00",
+                          "endTimeOfPeriod": "00:00",
+                          "@_xsi:type": "TimePeriodByHour"
+                        }
+                      }
+                    }
+                  }
+                },
+                "urbanParkingSiteType": "offStreetParking",
+                "@_id": "PH13",
+                "@_version": "1796621425",
+                "@_xsi:type": "UrbanParkingSite"
+              },
+              {
+                "parkingName": {
+                  "values": {
+                    "value": {
+                      "#text": "PH Lili",
+                      "@_lang": "de"
+                    }
+                  }
+                },
+                "parkingRecordVersionTime": "2026-12-07T18:40:26.983Z",
+                "parkingNumberOfSpaces": 370,
+                "parkingLocation": {
+                  "pointByCoordinates": {
+                    "pointCoordinates": {
+                      "latitude": 50.070152,
+                      "longitude": 8.241017
+                    }
+                  },
+                  "@_xsi:type": "Point"
+                },
+                "parkingLayout": "multiStorey",
+                "openingTimes": {
+                  "validity": {
+                    "validityStatus": "active",
+                    "validityTimeSpecification": {
+                      "overallStartTime": "2026-01-01T00:00:00Z",
+                      "validPeriod": {
+                        "recurringTimePeriodOfDay": {
+                          "startTimeOfPeriod": "00:00",
+                          "endTimeOfPeriod": "00:00",
+                          "@_xsi:type": "TimePeriodByHour"
+                        }
+                      }
+                    }
+                  }
+                },
+                "urbanParkingSiteType": "offStreetParking",
+                "@_id": "PH14",
+                "@_version": "1796668826",
+                "@_xsi:type": "UrbanParkingSite"
+              }
+            ],
+            "@_id": "de.DE-HE-WIB.Parkings",
+            "@_version": "1796669981"
+          }
+        }
+      },
+      "@_xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
+      "@_lang": "de",
+      "@_xsi:type": "GenericPublication"
+    },
+    "@_modelBaseVersion": "2",
+    "@_xmlns": "http://datex2.eu/schema/2/2_0"
+  }
+}

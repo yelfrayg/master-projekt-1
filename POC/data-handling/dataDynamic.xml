@@ -1,0 +1,320 @@
+<d2LogicalModel xmlns="http://datex2.eu/schema/2/2_0" modelBaseVersion="2">
+    <exchange>
+        <supplierIdentification>
+            <country>de</country>
+            <nationalIdentifier>Landeshauptstadt Wiesbaden</nationalIdentifier>
+        </supplierIdentification>
+    </exchange>
+    <payloadPublication xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" lang="de"
+        xsi:type="GenericPublication">
+        <publicationTime>2026-12-07T18:48:45.942541Z</publicationTime>
+        <publicationCreator>
+            <country>de</country>
+            <nationalIdentifier>Landeshauptstadt Wiesbaden</nationalIdentifier>
+        </publicationCreator>
+        <genericPublicationName>ParkingStatusPublication</genericPublicationName>
+        <genericPublicationExtension>
+            <parkingStatusPublication>
+                <parkingTableReference id="de.DE-HE-WIB.Parkings" targetClass="ParkingTable"
+                    version="1796669047" />
+                <headerInformation>
+                    <confidentiality>noRestriction</confidentiality>
+                    <informationStatus>real</informationStatus>
+                </headerInformation>
+                <parkingRecordStatus xsi:type="ParkingSiteStatus">
+                    <parkingRecordReference id="PH01" targetClass="ParkingRecord"
+                        version="1796669045" />
+                    <parkingStatusOriginTime>2026-12-07T18:45:55.364Z</parkingStatusOriginTime>
+                    <parkingOccupancy>
+                        <parkingNumberOfOccupiedSpaces>159</parkingNumberOfOccupiedSpaces>
+                        <parkingNumberOfVehicles>159</parkingNumberOfVehicles>
+                        <parkingOccupancy>22.714285</parkingOccupancy>
+                        <parkingOccupancyTrend>stable</parkingOccupancyTrend>
+                        <vehicleCountAndRate>
+                            <vehicleCountWithinInterval>
+                                <measurementInterval>15.0</measurementInterval>
+                                <numberOfIncomingVehicles>
+                                    <vehicleCount>0</vehicleCount>
+                                </numberOfIncomingVehicles>
+                                <numberOfOutgoingVehicles>
+                                    <vehicleCount>0</vehicleCount>
+                                </numberOfOutgoingVehicles>
+                            </vehicleCountWithinInterval>
+                        </vehicleCountAndRate>
+                    </parkingOccupancy>
+                    <parkingSiteStatus>spacesAvailable</parkingSiteStatus>
+                    <parkingSiteOpeningStatus>open</parkingSiteOpeningStatus>
+                </parkingRecordStatus>
+                <parkingRecordStatus xsi:type="ParkingSiteStatus">
+                    <parkingRecordReference id="PH02" targetClass="ParkingRecord"
+                        version="1796582671" />
+                    <parkingStatusOriginTime>2026-12-06T18:44:05.065Z</parkingStatusOriginTime>
+                    <parkingOccupancy>
+                        <parkingNumberOfOccupiedSpaces>0</parkingNumberOfOccupiedSpaces>
+                        <parkingNumberOfVehicles>0</parkingNumberOfVehicles>
+                        <parkingOccupancy>0.0</parkingOccupancy>
+                        <parkingOccupancyTrend>stable</parkingOccupancyTrend>
+                        <vehicleCountAndRate>
+                            <vehicleCountWithinInterval>
+                                <measurementInterval>15.0</measurementInterval>
+                                <numberOfIncomingVehicles>
+                                    <vehicleCount>0</vehicleCount>
+                                </numberOfIncomingVehicles>
+                                <numberOfOutgoingVehicles>
+                                    <vehicleCount>0</vehicleCount>
+                                </numberOfOutgoingVehicles>
+                            </vehicleCountWithinInterval>
+                        </vehicleCountAndRate>
+                    </parkingOccupancy>
+                    <parkingSiteStatus>spacesAvailable</parkingSiteStatus>
+                    <parkingSiteOpeningStatus>open</parkingSiteOpeningStatus>
+                </parkingRecordStatus>
+                <parkingRecordStatus xsi:type="ParkingSiteStatus">
+                    <parkingRecordReference id="PH03" targetClass="ParkingRecord"
+                        version="1796669046" />
+                    <parkingStatusOriginTime>2026-12-07T18:45:01.279Z</parkingStatusOriginTime>
+                    <parkingOccupancy>
+                        <parkingNumberOfOccupiedSpaces>189</parkingNumberOfOccupiedSpaces>
+                        <parkingNumberOfVehicles>189</parkingNumberOfVehicles>
+                        <parkingOccupancy>23.625</parkingOccupancy>
+                        <parkingOccupancyTrend>stable</parkingOccupancyTrend>
+                        <vehicleCountAndRate>
+                            <vehicleCountWithinInterval>
+                                <measurementInterval>15.0</measurementInterval>
+                                <numberOfIncomingVehicles>
+                                    <vehicleCount>0</vehicleCount>
+                                </numberOfIncomingVehicles>
+                                <numberOfOutgoingVehicles>
+                                    <vehicleCount>0</vehicleCount>
+                                </numberOfOutgoingVehicles>
+                            </vehicleCountWithinInterval>
+                        </vehicleCountAndRate>
+                    </parkingOccupancy>
+                    <parkingSiteStatus>spacesAvailable</parkingSiteStatus>
+                    <parkingSiteOpeningStatus>open</parkingSiteOpeningStatus>
+                </parkingRecordStatus>
+                <parkingRecordStatus xsi:type="ParkingSiteStatus">
+                    <parkingRecordReference id="PH04" targetClass="ParkingRecord"
+                        version="1795661618" />
+                    <parkingStatusOriginTime>2026-11-26T02:53:01.962Z</parkingStatusOriginTime>
+                    <parkingOccupancy>
+                        <parkingNumberOfOccupiedSpaces>1</parkingNumberOfOccupiedSpaces>
+                        <parkingNumberOfVehicles>1</parkingNumberOfVehicles>
+                        <parkingOccupancy>0.5952381</parkingOccupancy>
+                        <parkingOccupancyTrend>stable</parkingOccupancyTrend>
+                        <vehicleCountAndRate>
+                            <vehicleCountWithinInterval>
+                                <measurementInterval>0.0</measurementInterval>
+                            </vehicleCountWithinInterval>
+                        </vehicleCountAndRate>
+                    </parkingOccupancy>
+                    <parkingSiteStatus>spacesAvailable</parkingSiteStatus>
+                    <parkingSiteOpeningStatus>closed</parkingSiteOpeningStatus>
+                </parkingRecordStatus>
+                <parkingRecordStatus xsi:type="ParkingSiteStatus">
+                    <parkingRecordReference id="PH05" targetClass="ParkingRecord"
+                        version="1796623200" />
+                    <parkingStatusOriginTime>2026-11-26T02:53:01.963Z</parkingStatusOriginTime>
+                    <parkingOccupancy>
+                        <parkingNumberOfOccupiedSpaces>0</parkingNumberOfOccupiedSpaces>
+                        <parkingNumberOfVehicles>0</parkingNumberOfVehicles>
+                        <parkingOccupancyTrend>unknown</parkingOccupancyTrend>
+                        <vehicleCountAndRate>
+                            <vehicleCountWithinInterval>
+                                <measurementInterval>0.0</measurementInterval>
+                            </vehicleCountWithinInterval>
+                        </vehicleCountAndRate>
+                    </parkingOccupancy>
+                    <parkingSiteStatus>unknown</parkingSiteStatus>
+                    <parkingSiteOpeningStatus>closed</parkingSiteOpeningStatus>
+                </parkingRecordStatus>
+                <parkingRecordStatus xsi:type="ParkingSiteStatus">
+                    <parkingRecordReference id="PH06" targetClass="ParkingRecord"
+                        version="1796623200" />
+                    <parkingStatusOriginTime>2026-12-06T20:59:59.012Z</parkingStatusOriginTime>
+                    <parkingOccupancy>
+                        <parkingNumberOfOccupiedSpaces>0</parkingNumberOfOccupiedSpaces>
+                        <parkingNumberOfVehicles>0</parkingNumberOfVehicles>
+                        <parkingOccupancy>0.0</parkingOccupancy>
+                        <parkingOccupancyTrend>stable</parkingOccupancyTrend>
+                        <vehicleCountAndRate>
+                            <vehicleCountWithinInterval>
+                                <measurementInterval>0.0</measurementInterval>
+                            </vehicleCountWithinInterval>
+                        </vehicleCountAndRate>
+                    </parkingOccupancy>
+                    <parkingSiteStatus>spacesAvailable</parkingSiteStatus>
+                    <parkingSiteOpeningStatus>open</parkingSiteOpeningStatus>
+                </parkingRecordStatus>
+                <parkingRecordStatus xsi:type="ParkingSiteStatus">
+                    <parkingRecordReference id="PH07" targetClass="ParkingRecord"
+                        version="1796623200" />
+                    <parkingStatusOriginTime>2026-12-06T21:59:59.087Z</parkingStatusOriginTime>
+                    <parkingOccupancy>
+                        <parkingNumberOfOccupiedSpaces>61</parkingNumberOfOccupiedSpaces>
+                        <parkingNumberOfVehicles>61</parkingNumberOfVehicles>
+                        <parkingOccupancy>25.20661</parkingOccupancy>
+                        <parkingOccupancyTrend>stable</parkingOccupancyTrend>
+                        <vehicleCountAndRate>
+                            <vehicleCountWithinInterval>
+                                <measurementInterval>0.0</measurementInterval>
+                            </vehicleCountWithinInterval>
+                        </vehicleCountAndRate>
+                    </parkingOccupancy>
+                    <parkingSiteStatus>spacesAvailable</parkingSiteStatus>
+                    <parkingSiteOpeningStatus>open</parkingSiteOpeningStatus>
+                </parkingRecordStatus>
+                <parkingRecordStatus xsi:type="ParkingSiteStatus">
+                    <parkingRecordReference id="PH08" targetClass="ParkingRecord"
+                        version="1796669046" />
+                    <parkingStatusOriginTime>2026-12-07T18:45:56.513Z</parkingStatusOriginTime>
+                    <parkingOccupancy>
+                        <parkingNumberOfOccupiedSpaces>121</parkingNumberOfOccupiedSpaces>
+                        <parkingNumberOfVehicles>121</parkingNumberOfVehicles>
+                        <parkingOccupancy>63.350784</parkingOccupancy>
+                        <parkingOccupancyTrend>stable</parkingOccupancyTrend>
+                        <vehicleCountAndRate>
+                            <vehicleCountWithinInterval>
+                                <measurementInterval>15.0</measurementInterval>
+                                <numberOfIncomingVehicles>
+                                    <vehicleCount>0</vehicleCount>
+                                </numberOfIncomingVehicles>
+                                <numberOfOutgoingVehicles>
+                                    <vehicleCount>0</vehicleCount>
+                                </numberOfOutgoingVehicles>
+                            </vehicleCountWithinInterval>
+                        </vehicleCountAndRate>
+                    </parkingOccupancy>
+                    <parkingSiteStatus>spacesAvailable</parkingSiteStatus>
+                    <parkingSiteOpeningStatus>open</parkingSiteOpeningStatus>
+                </parkingRecordStatus>
+                <parkingRecordStatus xsi:type="ParkingSiteStatus">
+                    <parkingRecordReference id="PH09" targetClass="ParkingRecord"
+                        version="1795661618" />
+                    <parkingStatusOriginTime>2026-11-26T02:53:01.964Z</parkingStatusOriginTime>
+                    <parkingOccupancy>
+                        <parkingNumberOfOccupiedSpaces>345</parkingNumberOfOccupiedSpaces>
+                        <parkingNumberOfVehicles>345</parkingNumberOfVehicles>
+                        <parkingOccupancy>97.1831</parkingOccupancy>
+                        <parkingOccupancyTrend>unknown</parkingOccupancyTrend>
+                        <vehicleCountAndRate>
+                            <vehicleCountWithinInterval>
+                                <measurementInterval>0.0</measurementInterval>
+                            </vehicleCountWithinInterval>
+                        </vehicleCountAndRate>
+                    </parkingOccupancy>
+                    <parkingSiteStatus>almostFull</parkingSiteStatus>
+                    <parkingSiteOpeningStatus>open</parkingSiteOpeningStatus>
+                </parkingRecordStatus>
+                <parkingRecordStatus xsi:type="ParkingSiteStatus">
+                    <parkingRecordReference id="PH10" targetClass="ParkingRecord"
+                        version="1796669045" />
+                    <parkingStatusOriginTime>2026-12-07T18:45:55.363Z</parkingStatusOriginTime>
+                    <parkingOccupancy>
+                        <parkingNumberOfOccupiedSpaces>399</parkingNumberOfOccupiedSpaces>
+                        <parkingNumberOfVehicles>399</parkingNumberOfVehicles>
+                        <parkingOccupancy>73.07692</parkingOccupancy>
+                        <parkingOccupancyTrend>stable</parkingOccupancyTrend>
+                        <vehicleCountAndRate>
+                            <vehicleCountWithinInterval>
+                                <measurementInterval>15.0</measurementInterval>
+                                <numberOfIncomingVehicles>
+                                    <vehicleCount>0</vehicleCount>
+                                </numberOfIncomingVehicles>
+                                <numberOfOutgoingVehicles>
+                                    <vehicleCount>0</vehicleCount>
+                                </numberOfOutgoingVehicles>
+                            </vehicleCountWithinInterval>
+                        </vehicleCountAndRate>
+                    </parkingOccupancy>
+                    <parkingSiteStatus>spacesAvailable</parkingSiteStatus>
+                    <parkingSiteOpeningStatus>open</parkingSiteOpeningStatus>
+                </parkingRecordStatus>
+                <parkingRecordStatus xsi:type="ParkingSiteStatus">
+                    <parkingRecordReference id="PH11" targetClass="ParkingRecord"
+                        version="1796668826" />
+                    <parkingStatusOriginTime>2026-12-07T18:45:00.748Z</parkingStatusOriginTime>
+                    <parkingOccupancy>
+                        <parkingNumberOfOccupiedSpaces>110</parkingNumberOfOccupiedSpaces>
+                        <parkingNumberOfVehicles>110</parkingNumberOfVehicles>
+                        <parkingOccupancy>45.833336</parkingOccupancy>
+                        <parkingOccupancyTrend>decreasing</parkingOccupancyTrend>
+                        <vehicleCountAndRate>
+                            <vehicleCountWithinInterval>
+                                <measurementInterval>15.0</measurementInterval>
+                                <numberOfIncomingVehicles>
+                                    <vehicleCount>0</vehicleCount>
+                                </numberOfIncomingVehicles>
+                                <numberOfOutgoingVehicles>
+                                    <vehicleCount>0</vehicleCount>
+                                </numberOfOutgoingVehicles>
+                            </vehicleCountWithinInterval>
+                        </vehicleCountAndRate>
+                    </parkingOccupancy>
+                    <parkingSiteStatus>spacesAvailable</parkingSiteStatus>
+                    <parkingSiteOpeningStatus>open</parkingSiteOpeningStatus>
+                </parkingRecordStatus>
+                <parkingRecordStatus xsi:type="ParkingSiteStatus">
+                    <parkingRecordReference id="PH12" targetClass="ParkingRecord"
+                        version="1796669047" />
+                    <parkingStatusOriginTime>2026-12-07T18:45:01.857Z</parkingStatusOriginTime>
+                    <parkingOccupancy>
+                        <parkingNumberOfOccupiedSpaces>247</parkingNumberOfOccupiedSpaces>
+                        <parkingNumberOfVehicles>247</parkingNumberOfVehicles>
+                        <parkingOccupancy>55.38117</parkingOccupancy>
+                        <parkingOccupancyTrend>stable</parkingOccupancyTrend>
+                        <vehicleCountAndRate>
+                            <vehicleCountWithinInterval>
+                                <measurementInterval>15.0</measurementInterval>
+                                <numberOfIncomingVehicles>
+                                    <vehicleCount>0</vehicleCount>
+                                </numberOfIncomingVehicles>
+                                <numberOfOutgoingVehicles>
+                                    <vehicleCount>0</vehicleCount>
+                                </numberOfOutgoingVehicles>
+                            </vehicleCountWithinInterval>
+                        </vehicleCountAndRate>
+                    </parkingOccupancy>
+                    <parkingSiteStatus>spacesAvailable</parkingSiteStatus>
+                    <parkingSiteOpeningStatus>open</parkingSiteOpeningStatus>
+                </parkingRecordStatus>
+                <parkingRecordStatus xsi:type="ParkingSiteStatus">
+                    <parkingRecordReference id="PH13" targetClass="ParkingRecord"
+                        version="1796621425" />
+                    <parkingStatusOriginTime>2026-12-07T05:29:31.526Z</parkingStatusOriginTime>
+                    <parkingOccupancy>
+                        <parkingNumberOfOccupiedSpaces>0</parkingNumberOfOccupiedSpaces>
+                        <parkingNumberOfVehicles>0</parkingNumberOfVehicles>
+                        <parkingOccupancy>0.0</parkingOccupancy>
+                        <parkingOccupancyTrend>stable</parkingOccupancyTrend>
+                        <vehicleCountAndRate>
+                            <vehicleCountWithinInterval>
+                                <measurementInterval>0.0</measurementInterval>
+                            </vehicleCountWithinInterval>
+                        </vehicleCountAndRate>
+                    </parkingOccupancy>
+                    <parkingSiteStatus>spacesAvailable</parkingSiteStatus>
+                    <parkingSiteOpeningStatus>open</parkingSiteOpeningStatus>
+                </parkingRecordStatus>
+                <parkingRecordStatus xsi:type="ParkingSiteStatus">
+                    <parkingRecordReference id="PH14" targetClass="ParkingRecord"
+                        version="1796668826" />
+                    <parkingStatusOriginTime>2026-12-07T18:39:32.306Z</parkingStatusOriginTime>
+                    <parkingOccupancy>
+                        <parkingNumberOfOccupiedSpaces>0</parkingNumberOfOccupiedSpaces>
+                        <parkingNumberOfVehicles>0</parkingNumberOfVehicles>
+                        <parkingOccupancy>0.0</parkingOccupancy>
+                        <parkingOccupancyTrend>stable</parkingOccupancyTrend>
+                        <vehicleCountAndRate>
+                            <vehicleCountWithinInterval>
+                                <measurementInterval>0.0</measurementInterval>
+                            </vehicleCountWithinInterval>
+                        </vehicleCountAndRate>
+                    </parkingOccupancy>
+                    <parkingSiteStatus>spacesAvailable</parkingSiteStatus>
+                    <parkingSiteOpeningStatus>open</parkingSiteOpeningStatus>
+                </parkingRecordStatus>
+            </parkingStatusPublication>
+        </genericPublicationExtension>
+    </payloadPublication>
+</d2LogicalModel>
