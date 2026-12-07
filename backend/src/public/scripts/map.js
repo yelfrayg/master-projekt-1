@@ -7,4 +7,27 @@ const map = L.map('map').setView(WIESBADEN_COORDS, 14)
 
 maplibreGL({ style: 'https://tiles.openfreemap.org/styles/fiord' }).addTo(map)
 
-const parking1 = L.marker([50.083, 8.24]).addTo(map)
+
+
+document.addEventListener('DOMContentLoaded', async () => {
+    const parkingData = await getParkingData()
+    console.log('Parking data:', parkingData)
+    console.log('Länge: ', parkingData.data.carparks.length)
+    parkingData.data.carparks.forEach(parking => {
+        console.log('Parking: ', parking)
+        L.marker([parking.location.latitude, parking.location.longitude]).addTo(map).bindPopup(`<b>${parking.name}</b><br>${parking.occupancyRate}%</br>`)
+    })
+})
+
+async function getParkingData() {
+    try {
+        const response = await fetch('/api/parking')
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`)
+        }
+        return await response.json()
+    }
+    catch (error) {
+        console.error('Error fetching parking data:', error)
+    }
+}
