@@ -22,9 +22,9 @@ export function getData() {
                     longitude: 8.239902,
                 },
                 maximumCapacity: 700,
-                occupiedSpaces: 0,
+                occupiedSpaces: 605,
                 status: "open",
-                occupancyRate: 0,
+                occupancyRate: 86.429,
                 lastUpdated: "2026-12-07T18:59:41.980Z",
             },
             {

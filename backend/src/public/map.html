@@ -6,6 +6,7 @@
         <link rel="stylesheet" href="./styles/base.css" />
         <link rel="stylesheet" href="./styles/header.css" />
         <link rel="stylesheet" href="./styles/footer.css" />
+        <link rel="stylesheet" href="./styles/pin.css">
         <link
             rel="stylesheet"
             href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
@@ -36,18 +37,18 @@
         <aside class="sidebar" aria-labelledby="parking-title">
             <div class="sidebar-header">
                 <div>
-                    <h2 id="parking-title">Parkhaus Mauritius</h2>
-                    <p class="parking-address">Kirchgasse, Innenstadt</p>
+                    <h2 id="parking-title">XX XXXXXXX</h2>
+                    <p class="parking-address">Wiesbaden, Hessen</p>
                 </div>
-                <button class="sidebar-close" type="button" aria-label="Details schließen">×</button>
+                <button class="sidebar-close" type="button" aria-label="Details schließen">x</button>
             </div>
 
             <section class="parking-summary">
-                <p class="free-count"><strong>42</strong><span>von 500 Plätzen frei</span></p>
+                <p class="free-count"><strong class="free-count-value">XX</strong>von<span class="total-count">XXX</span>Plätzen frei</p>
                 <div class="occupancy-bar occupancy-bar-high" role="progressbar">
-                    <span style="width: 92%"></span>
+                    <span class="occupancy-bar-fill"></span>
                 </div>
-                <p class="occupancy-label">Fast voll · 92 % belegt</p>
+                <p class="occupancy-label"> </p>
             </section>
 
             <!-- <p class="alternative-card">
