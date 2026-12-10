@@ -1,9 +1,9 @@
-@import url('https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
 
 body {
     padding: 0;
     margin: 0;
-    font-family: 'Barlow', sans-serif;
+    font-family: "Barlow", sans-serif;
 }
 
 *,
@@ -36,9 +36,11 @@ body {
     padding: 1rem;
     color: white;
     background: #202a30;
-    box-shadow: 8px 0 24px rgba(0, 0, 0, 0.2);
+    box-shadow: 0.5rem 0 1.5rem rgba(0, 0, 0, 0.2);
     border-radius: 0.5rem;
-    transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out;
+    transition:
+        transform 0.3s ease-in-out,
+        opacity 0.3s ease-in-out;
 
     &.visible {
         opacity: 1;
@@ -47,17 +49,31 @@ body {
 }
 
 .occupancy-bar-fill {
-    transition: width 0.3s ease-in-out, background-color 0.3s ease-in-out;
+    transition:
+        width 0.3s ease-in-out,
+        background-color 0.3s ease-in-out;
 
     &.low {
+        transition:
+            width 0.3s ease-in-out,
+            background-color 0.3s ease-in-out;
+
         background-color: #49c58b; /* Green color for low occupancy */
     }
 
     &.medium {
+        transition:
+            width 0.3s ease-in-out,
+            background-color 0.3s ease-in-out;
+
         background-color: #f2c94c; /* Yellow color for medium occupancy */
     }
 
     &.high {
+        transition:
+            width 0.3s ease-in-out,
+            background-color 0.3s ease-in-out;
+
         background-color: #f2675e; /* Red color for high occupancy */
     }
 }
@@ -157,9 +173,17 @@ body {
     background: #49c58b;
 }
 
-.occupancy-bar-high span {
-    background: #f2675e;
-}
+/* .occupancy-bar-high span {
+    &.low {
+        background: #49c58b;
+    }
+    &.medium {
+        background: #f2c94c;
+    }
+    &.high {
+        background: #f2675e;
+    }
+} */
 
 .occupancy-label {
     color: white;

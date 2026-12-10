@@ -11,8 +11,19 @@ export function getData() {
                 maximumCapacity: 700,
                 occupiedSpaces: 159,
                 status: "open",
-                occupancyRate: 22.714,
                 lastUpdated: "2026-12-07T18:59:41.980Z",
+                expectedValues: [
+                    {
+                        offsetMinutes: 15,
+                        probability: 0.8,
+                        e_occupiedSpaces: 560,
+                    },
+                    {
+                        offsetMinutes: 30,
+                        probability: 0.6,
+                        e_occupiedSpaces: 420,
+                    },
+                ],
             },
             {
                 id: "PH02",
@@ -24,8 +35,17 @@ export function getData() {
                 maximumCapacity: 700,
                 occupiedSpaces: 605,
                 status: "open",
-                occupancyRate: 86.429,
                 lastUpdated: "2026-12-07T18:59:41.980Z",
+                expectedValues: {
+                    "14:45": {
+                        probability: 0.8,
+                        e_occupiedSpaces: 560,
+                    },
+                    "15:00": {
+                        probability: 0.6,
+                        e_occupiedSpaces: 420,
+                    },
+                },
             },
             {
                 id: "PH07",
@@ -37,8 +57,17 @@ export function getData() {
                 maximumCapacity: 201,
                 occupiedSpaces: 61,
                 status: "open",
-                occupancyRate: 30.348,
                 lastUpdated: "2026-12-07T18:59:41.980Z",
+                expectedValues: {
+                    "14:45": {
+                        probability: 0.9,
+                        e_occupiedSpaces: 56,
+                    },
+                    "15:00": {
+                        probability: 0.8,
+                        e_occupiedSpaces: 42,
+                    },
+                },
             },
         ],
     };

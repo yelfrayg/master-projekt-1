@@ -7,6 +7,7 @@ const freeCountElement = document.querySelector('.free-count-value')
 const totalCountElement = document.querySelector('.total-count')
 const occupancyLabelElement = document.querySelector('.occupancy-label')
 const occupancyBarFillElement = document.querySelector('.occupancy-bar-fill')
+const nearbyList = document.querySelector('.nearby-list')
 
 const WIESBADEN_COORDS = [50.082, 8.24]
 const map = L.map('map').setView(WIESBADEN_COORDS, 14)
@@ -32,6 +33,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             infoPanel.classList.add('visible')
             map.setView([parking.location.latitude, parking.location.longitude], 16);
             updateParkingInfo(parking)
+            updateNearbyList(parkingData.data.carparks, parking)
         });
     })
 
@@ -57,17 +59,76 @@ async function getParkingData() {
 function updateParkingInfo(parking) {
     // infoPanel.classList.remove('visible')
     console.log('Updating parking info for:', parking)
-    titleElement.textContent = parking.name.replace('TG', 'Tiefgarage').replace('PG', 'Parkhaus').replace('PH', 'Parkplatz')
+    const rate = Math.round(parking.occupiedSpaces / parking.maximumCapacity * 100)
+    console.log(rate)
+    titleElement.textContent = parking.name.replace('TG', 'Tiefgarage').replace('PG', 'Parkhaus').replace('PH', 'Parkhaus')
     freeCountElement.textContent = (parking.maximumCapacity - parking.occupiedSpaces).toString()
     totalCountElement.textContent = parking.maximumCapacity.toString()
-    occupancyLabelElement.textContent = `${Math.round(parking.occupancyRate)}% belegt`
-    occupancyBarFillElement.style.width = `${parking.occupancyRate}%`
+    occupancyLabelElement.textContent = `${rate}% belegt`
+    occupancyBarFillElement.style.width = `${rate}%`
     occupancyBarFillElement.classList.remove('low', 'medium', 'high')
-    if (parking.occupancyRate < 50) {
+    if (rate < 50) {
         occupancyBarFillElement.classList.add('low')
-    } else if (parking.occupancyRate < 80) {
+    } else if (rate < 80) {
         occupancyBarFillElement.classList.add('medium')
     } else {
         occupancyBarFillElement.classList.add('high')
     }
+}
+
+function updateNearbyList(parkingData, selectedParking) {
+    nearbyList.innerHTML = ''
+    const nearbyParkings = parkingData
+        .filter(parking => parking.id !== selectedParking.id)
+        .map(parking => ({
+            parking,
+            distance: calculateDistance(
+                selectedParking.location.latitude,
+                selectedParking.location.longitude,
+                parking.location.latitude,
+                parking.location.longitude
+            )
+        }))
+        .sort((a, b) => a.distance - b.distance)
+        .map((parking, index) => ({ ...parking, index }))
+
+    nearbyParkings.forEach(({ parking, distance, index }) => {
+        if(index >= 3) return;
+        const rate = Math.round(parking.occupiedSpaces / parking.maximumCapacity * 100)
+        const li = document.createElement('li')
+        li.classList.add('nearby-card')
+        li.innerHTML = `
+            <div class="nearby-card-heading">
+                <h4>${parking.name.replace('TG', 'Tiefgarage').replace('PG', 'Parkhaus').replace('PH', 'Parkhaus')}</h4>
+                <span>${distance.toFixed(0)} m</span>
+            </div>
+            <p>${parking.maximumCapacity - parking.occupiedSpaces} frei</p>
+            <div class="occupancy-bar occupancy-bar-high" role="progressbar" aria-label="96 Prozent belegt" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${rate}">
+                <span class="occupancy-bar-fill" style="width: 0%"></span>
+            </div>
+        `;
+        nearbyList.appendChild(li)
+        const fill = li.querySelector('.occupancy-bar-fill')
+        void fill.offsetWidth
+        fill.style.width = `${rate}%`
+        fill.classList.remove('low', 'medium', 'high')
+        if (rate < 50) {
+            fill.classList.add('low')
+        } else if (rate < 80) {
+            fill.classList.add('medium')
+        } else {
+            fill.classList.add('high')
+        }
+    })
+}
+
+function calculateDistance(lat1, lon1, lat2, lon2) {
+    const R = 6371e3;
+    const φ1 = lat1 * Math.PI / 180;
+    const φ2 = lat2 * Math.PI / 180;
+    const Δφ = (lat2 - lat1) * Math.PI / 180;
+    const Δλ = (lon2 - lon1) * Math.PI / 180;
+    const a = Math.sin(Δφ / 2) * Math.sin(Δφ / 2) + Math.cos(φ1) * Math.cos(φ2) * Math.sin(Δλ / 2) * Math.sin(Δλ / 2);
+    const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    return R * c;
 }
