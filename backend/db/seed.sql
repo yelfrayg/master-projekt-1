@@ -1,4 +1,15 @@
-INSERT INTO parking_static (id, name, coordinates, capacity) VALUES
-('PH01', 'Tiefgarage RMCC', '{"type": "Point", "coordinates": [50.075996, 8.244657]}', 700),
-('PH02', 'Tiefgarage Luisenplatz', '{"type": "Point", "coordinates": [50.078163, 8.239902]}', 500),
-('PH07', 'Parkhaus Coulinstraße', '{"type": "Point", "coordinates": [50.083057, 8.237955]}', 201);
+INSERT INTO carpark_static (id, name, location, capacity) VALUES
+('PH01', 'TG RMCC', '{"type": "Point", "coordinates": [50.075996, 8.244657]}', 700),
+('PH02', 'PH Luisenplatz', '{"type": "Point", "coordinates": [50.078163, 8.239902]}', 292),
+('PH03', 'PH Luisenforum', '{"type": "Point", "coordinates": [50.078445, 8.235777]}', 800),
+('PH04', 'PH Galeria Kaufhof', '{"type": "Point", "coordinates": [50.07926, 8.237386]}', 168),
+('PH05', 'PH City I', '{"type": "Point", "coordinates": [50.080948, 8.23678]}', 0),
+('PH06', 'PH City II', '{"type": "Point", "coordinates": [50.082127, 8.235498]}', 260),
+('PH07', 'PH Mauritius', '{"type": "Point", "coordinates": [50.082363, 8.236582]}', 242),
+('PH08', 'PH Coulinstr.', '{"type": "Point", "coordinates": [50.083057, 8.237955]}', 390),
+('PH09', 'PH Karstadt', '{"type": "Point", "coordinates": [50.08108, 8.239243]}', 355),
+('PH10', 'PH Markt', '{"type": "Point", "coordinates": [50.080723, 8.242568]}', 546),
+('PH11', 'PH Theater', '{"type": "Point", "coordinates": [50.083298, 8.247885]}', 236),
+('PH12', 'PH Kurhaus / Casino', '{"type": "Point", "coordinates": [50.084488, 8.245455]}', 416),
+('PH13', 'TG Lili', '{"type": "Point", "coordinates": [50.0711, 8.241742]}', 150),
+('PH14', 'PH Lili', '{"type": "Point", "coordinates": [50.070152, 8.241017]}', 370);

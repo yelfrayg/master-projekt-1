@@ -1,0 +1,366 @@
+[
+  {
+    "id": "schema.public",
+    "label": "Create schema \"public\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres"
+    },
+    "precheck": [],
+    "execute": [
+      {
+        "description": "Create schema \"public\"",
+        "sql": "CREATE SCHEMA IF NOT EXISTS \"public\"",
+        "params": []
+      }
+    ],
+    "postcheck": []
+  },
+  {
+    "id": "table.Carpark_dynamic",
+    "label": "Create table \"Carpark_dynamic\"",
+    "summary": "Creates table \"Carpark_dynamic\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "Carpark_dynamic"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"Carpark_dynamic\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Carpark_dynamic\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"Carpark_dynamic\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"Carpark_dynamic\"",
+        "sql": "CREATE TABLE \"public\".\"Carpark_dynamic\" (\n  \"carparkId\" int4 NOT NULL,\n  \"flag\" text DEFAULT 'FAILED' NOT NULL,\n  \"lastUpdated\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"occupancy\" int4 NOT NULL,\n  \"status\" text DEFAULT 'CLOSED' NOT NULL,\n  PRIMARY KEY (\"carparkId\", \"lastUpdated\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"Carpark_dynamic\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"Carpark_dynamic\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"Carpark_dynamic\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.Carpark_static",
+    "label": "Create table \"Carpark_static\"",
+    "summary": "Creates table \"Carpark_static\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "Carpark_static"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"Carpark_static\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Carpark_static\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"Carpark_static\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"Carpark_static\"",
+        "sql": "CREATE TABLE \"public\".\"Carpark_static\" (\n  \"capacity\" int4 NOT NULL,\n  \"id\" SERIAL NOT NULL,\n  \"location\" jsonb NOT NULL,\n  \"name\" text NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"Carpark_static\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"Carpark_static\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"Carpark_static\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.Votings",
+    "label": "Create table \"Votings\"",
+    "summary": "Creates table \"Votings\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "Votings"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"Votings\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Votings\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"Votings\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"Votings\"",
+        "sql": "CREATE TABLE \"public\".\"Votings\" (\n  \"carparkId\" int4 NOT NULL,\n  \"lastUpdated\" timestamptz(3) NOT NULL,\n  \"vote\" int4 NOT NULL\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"Votings\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"Votings\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"Votings\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "index.Carpark_dynamic.Carpark_dynamic_carparkId_idx_45fb0f63",
+    "label": "Create index \"Carpark_dynamic_carparkId_idx_45fb0f63\" on \"Carpark_dynamic\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "Carpark_dynamic_carparkId_idx_45fb0f63",
+        "table": "Carpark_dynamic"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"Carpark_dynamic_carparkId_idx_45fb0f63\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Carpark_dynamic_carparkId_idx_45fb0f63\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"Carpark_dynamic_carparkId_idx_45fb0f63\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"Carpark_dynamic_carparkId_idx_45fb0f63\"",
+        "sql": "CREATE INDEX \"Carpark_dynamic_carparkId_idx_45fb0f63\" ON \"public\".\"Carpark_dynamic\" (\"carparkId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"Carpark_dynamic_carparkId_idx_45fb0f63\" exists on \"Carpark_dynamic\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"Carpark_dynamic_carparkId_idx_45fb0f63\"",
+          "i",
+          "I",
+          "\"public\".\"Carpark_dynamic\"",
+          "btree",
+          "[\"carparkId\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.Votings.Votings_carparkId_lastUpdated_idx_bdb92419",
+    "label": "Create index \"Votings_carparkId_lastUpdated_idx_bdb92419\" on \"Votings\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "Votings_carparkId_lastUpdated_idx_bdb92419",
+        "table": "Votings"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"Votings_carparkId_lastUpdated_idx_bdb92419\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Votings_carparkId_lastUpdated_idx_bdb92419\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"Votings_carparkId_lastUpdated_idx_bdb92419\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"Votings_carparkId_lastUpdated_idx_bdb92419\"",
+        "sql": "CREATE INDEX \"Votings_carparkId_lastUpdated_idx_bdb92419\" ON \"public\".\"Votings\" (\"carparkId\", \"lastUpdated\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"Votings_carparkId_lastUpdated_idx_bdb92419\" exists on \"Votings\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"Votings_carparkId_lastUpdated_idx_bdb92419\"",
+          "i",
+          "I",
+          "\"public\".\"Votings\"",
+          "btree",
+          "[\"carparkId\",\"lastUpdated\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.Carpark_dynamic.Carpark_dynamic_carparkId_fkey",
+    "label": "Add foreign key \"Carpark_dynamic_carparkId_fkey\" on \"Carpark_dynamic\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "Carpark_dynamic_carparkId_fkey",
+        "table": "Carpark_dynamic"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"Carpark_dynamic_carparkId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "Carpark_dynamic_carparkId_fkey",
+          "public",
+          "\"public\".\"Carpark_dynamic\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"Carpark_dynamic_carparkId_fkey\" on \"Carpark_dynamic\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"Carpark_dynamic_carparkId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"Carpark_dynamic\"\nADD CONSTRAINT \"Carpark_dynamic_carparkId_fkey\"\nFOREIGN KEY (\"carparkId\")\nREFERENCES \"public\".\"Carpark_static\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"Carpark_dynamic_carparkId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "Carpark_dynamic_carparkId_fkey",
+          "public",
+          "\"public\".\"Carpark_dynamic\"",
+          "f",
+          "[\"carparkId\"]",
+          "\"public\".\"Carpark_static\"",
+          "[\"id\"]",
+          "a",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.Votings.Votings_carparkId_lastUpdated_fkey",
+    "label": "Add foreign key \"Votings_carparkId_lastUpdated_fkey\" on \"Votings\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "Votings_carparkId_lastUpdated_fkey",
+        "table": "Votings"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"Votings_carparkId_lastUpdated_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "Votings_carparkId_lastUpdated_fkey",
+          "public",
+          "\"public\".\"Votings\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"Votings_carparkId_lastUpdated_fkey\" on \"Votings\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"Votings_carparkId_lastUpdated_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"Votings\"\nADD CONSTRAINT \"Votings_carparkId_lastUpdated_fkey\"\nFOREIGN KEY (\"carparkId\", \"lastUpdated\")\nREFERENCES \"public\".\"Carpark_dynamic\" (\"carparkId\", \"lastUpdated\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"Votings_carparkId_lastUpdated_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "Votings_carparkId_lastUpdated_fkey",
+          "public",
+          "\"public\".\"Votings\"",
+          "f",
+          "[\"carparkId\",\"lastUpdated\"]",
+          "\"public\".\"Carpark_dynamic\"",
+          "[\"carparkId\",\"lastUpdated\"]",
+          "a",
+          "a"
+        ]
+      }
+    ]
+  }
+]

@@ -6,7 +6,12 @@
         <link rel="stylesheet" href="./styles/base.css" />
         <link rel="stylesheet" href="./styles/header.css" />
         <link rel="stylesheet" href="./styles/footer.css" />
-        <link rel="stylesheet" href="./styles/pin.css">
+        <link rel="stylesheet" href="./styles/pin.css" />
+        <link
+            rel="shortcut icon"
+            href="./images/p-marker.svg"
+            type="image/x-icon"
+        />
         <link
             rel="stylesheet"
             href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
@@ -23,7 +28,7 @@
                 }
             }
         </script>
-        <title>Karte</title>
+        <title class="title">Karte</title>
     </head>
     <body>
         <header class="searchHeader">
@@ -31,7 +36,15 @@
                 <h1>Parkhäuser Wiesbaden</h1>
             </span>
             <span class="time">
-                <input type="time" list="timelist" name="time" id="time" step="900" value="12:00" min="19:45"/>
+                <input
+                    type="time"
+                    list="timelist"
+                    name="time"
+                    id="time"
+                    step="900"
+                    value="12:00"
+                    min="19:45"
+                />
             </span>
         </header>
         <aside class="sidebar" aria-labelledby="parking-title">
@@ -40,15 +53,29 @@
                     <h2 id="parking-title">XX XXXXXXX</h2>
                     <p class="parking-address">Wiesbaden, Hessen</p>
                 </div>
-                <button class="sidebar-close" type="button" aria-label="Details schließen">x</button>
+                <button
+                    class="sidebar-close"
+                    type="button"
+                    aria-label="Details schließen"
+                >
+                    x
+                </button>
             </div>
 
             <section class="parking-summary">
-                <p class="free-count"><strong class="free-count-value">XX</strong>von<span class="total-count">XXX</span>Plätzen frei</p>
-                <div class="occupancy-bar occupancy-bar-high" role="progressbar">
+                <p class="free-count">
+                    <strong class="free-count-value">XX</strong>von<span
+                        class="total-count"
+                        >XXX</span
+                    >Plätzen frei
+                </p>
+                <div
+                    class="occupancy-bar occupancy-bar-high"
+                    role="progressbar"
+                >
                     <span class="occupancy-bar-fill"></span>
                 </div>
-                <p class="occupancy-label"> </p>
+                <p class="occupancy-label"></p>
             </section>
 
             <!-- <p class="alternative-card">
@@ -64,7 +91,14 @@
                             <span>221 m · 3 Min.</span>
                         </div>
                         <p>12 frei</p>
-                        <div class="occupancy-bar occupancy-bar-high" role="progressbar" aria-label="96 Prozent belegt" aria-valuemin="0" aria-valuemax="100" aria-valuenow="96">
+                        <div
+                            class="occupancy-bar occupancy-bar-high"
+                            role="progressbar"
+                            aria-label="96 Prozent belegt"
+                            aria-valuemin="0"
+                            aria-valuemax="100"
+                            aria-valuenow="96"
+                        >
                             <span style="width: 96%"></span>
                         </div>
                     </li>
@@ -74,7 +108,14 @@
                             <span>239 m · 3 Min.</span>
                         </div>
                         <p>180 frei</p>
-                        <div class="occupancy-bar" role="progressbar" aria-label="56 Prozent belegt" aria-valuemin="0" aria-valuemax="100" aria-valuenow="56">
+                        <div
+                            class="occupancy-bar"
+                            role="progressbar"
+                            aria-label="56 Prozent belegt"
+                            aria-valuemin="0"
+                            aria-valuemax="100"
+                            aria-valuenow="56"
+                        >
                             <span style="width: 56%"></span>
                         </div>
                     </li>
@@ -84,7 +125,14 @@
                             <span>255 m · 3 Min.</span>
                         </div>
                         <p>260 frei</p>
-                        <div class="occupancy-bar" role="progressbar" aria-label="56 Prozent belegt" aria-valuemin="0" aria-valuemax="100" aria-valuenow="56">
+                        <div
+                            class="occupancy-bar"
+                            role="progressbar"
+                            aria-label="56 Prozent belegt"
+                            aria-valuemin="0"
+                            aria-valuemax="100"
+                            aria-valuenow="56"
+                        >
                             <span style="width: 56%"></span>
                         </div>
                     </li>
@@ -93,9 +141,18 @@
         </aside>
         <footer class="legend">
             <ul class="legendColor">
-                <li class="color" id="1"><div class="colorBox green"></div><span class="text">weniger als 50%</span></li>
-                <li class="color" id="2"><div class="colorBox orange"></div><span class="text">50% - 80%</span></li>
-                <li class="color" id="3"><div class="colorBox red"></div><span class="text">mehr als 80%</span></li>
+                <li class="color" id="1">
+                    <div class="colorBox green"></div>
+                    <span class="text">weniger als 50%</span>
+                </li>
+                <li class="color" id="2">
+                    <div class="colorBox orange"></div>
+                    <span class="text">50% - 80%</span>
+                </li>
+                <li class="color" id="3">
+                    <div class="colorBox red"></div>
+                    <span class="text">mehr als 80%</span>
+                </li>
             </ul>
         </footer>
         <div id="map"></div>

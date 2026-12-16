@@ -1,0 +1,26 @@
+// use prisma-8
+model carpark_static {
+  id       String    @id
+  name     String
+  location Jsonb
+  capacity Int
+}
+
+model carpark_dynamic {
+  carparkId   String
+  occupancy   Int
+  lastUpdated DateTime       @default(now())
+  carpark     carpark_static @relation(fields: [carparkId], references: [id])
+  status      String         @default("CLOSED")
+  flag        String         @default("FAILED")
+
+  // primary key auf carparkid und lastUpdated
+  @@id([carparkId, lastUpdated])
+}
+
+model votings {
+  carpark     carpark_dynamic @relation(fields: [carparkId, lastUpdated], references: [carparkId, lastUpdated])
+  carparkId   String
+  lastUpdated DateTime
+  vote        Int
+}

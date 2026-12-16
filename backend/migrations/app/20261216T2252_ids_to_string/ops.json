@@ -1,0 +1,841 @@
+[
+  {
+    "id": "renameTable.Carpark_static",
+    "label": "Rename table \"Carpark_static\" to \"carpark_static\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "carpark_static"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"Carpark_static\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Carpark_static\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"Carpark_static\""
+        }
+      },
+      {
+        "description": "ensure table \"carpark_static\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"carpark_static\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"carpark_static\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "rename table \"Carpark_static\" to \"carpark_static\"",
+        "sql": "ALTER TABLE \"public\".\"Carpark_static\" RENAME TO \"carpark_static\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"carpark_static\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"carpark_static\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"carpark_static\""
+        }
+      },
+      {
+        "description": "verify table \"Carpark_static\" no longer exists",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Carpark_static\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"Carpark_static\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "primaryKey.public.carpark_static.Carpark_static_pkey.rename",
+    "label": "Rename primary key \"Carpark_static_pkey\" to \"carpark_static_pkey\" on \"carpark_static\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "primaryKey",
+        "name": "carpark_static_pkey",
+        "table": "carpark_static"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"Carpark_static_pkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "Carpark_static_pkey",
+          "public",
+          "\"public\".\"carpark_static\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "constraint \"Carpark_static_pkey\" on \"carpark_static\""
+        }
+      },
+      {
+        "description": "ensure constraint \"carpark_static_pkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "carpark_static_pkey",
+          "public",
+          "\"public\".\"carpark_static\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"carpark_static_pkey\" on \"carpark_static\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "rename primary key \"Carpark_static_pkey\" to \"carpark_static_pkey\"",
+        "sql": "ALTER TABLE \"public\".\"carpark_static\" RENAME CONSTRAINT \"Carpark_static_pkey\" TO \"carpark_static_pkey\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify constraint \"carpark_static_pkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "carpark_static_pkey",
+          "public",
+          "\"public\".\"carpark_static\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "constraint \"carpark_static_pkey\" on \"carpark_static\""
+        }
+      },
+      {
+        "description": "verify constraint \"Carpark_static_pkey\" no longer exists",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "Carpark_static_pkey",
+          "public",
+          "\"public\".\"carpark_static\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"Carpark_static_pkey\" on \"carpark_static\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "renameTable.Carpark_dynamic",
+    "label": "Rename table \"Carpark_dynamic\" to \"carpark_dynamic\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "carpark_dynamic"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"Carpark_dynamic\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Carpark_dynamic\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"Carpark_dynamic\""
+        }
+      },
+      {
+        "description": "ensure table \"carpark_dynamic\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"carpark_dynamic\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"carpark_dynamic\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "rename table \"Carpark_dynamic\" to \"carpark_dynamic\"",
+        "sql": "ALTER TABLE \"public\".\"Carpark_dynamic\" RENAME TO \"carpark_dynamic\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"carpark_dynamic\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"carpark_dynamic\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"carpark_dynamic\""
+        }
+      },
+      {
+        "description": "verify table \"Carpark_dynamic\" no longer exists",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Carpark_dynamic\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"Carpark_dynamic\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "primaryKey.public.carpark_dynamic.Carpark_dynamic_pkey.rename",
+    "label": "Rename primary key \"Carpark_dynamic_pkey\" to \"carpark_dynamic_pkey\" on \"carpark_dynamic\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "primaryKey",
+        "name": "carpark_dynamic_pkey",
+        "table": "carpark_dynamic"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"Carpark_dynamic_pkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "Carpark_dynamic_pkey",
+          "public",
+          "\"public\".\"carpark_dynamic\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "constraint \"Carpark_dynamic_pkey\" on \"carpark_dynamic\""
+        }
+      },
+      {
+        "description": "ensure constraint \"carpark_dynamic_pkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "carpark_dynamic_pkey",
+          "public",
+          "\"public\".\"carpark_dynamic\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"carpark_dynamic_pkey\" on \"carpark_dynamic\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "rename primary key \"Carpark_dynamic_pkey\" to \"carpark_dynamic_pkey\"",
+        "sql": "ALTER TABLE \"public\".\"carpark_dynamic\" RENAME CONSTRAINT \"Carpark_dynamic_pkey\" TO \"carpark_dynamic_pkey\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify constraint \"carpark_dynamic_pkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "carpark_dynamic_pkey",
+          "public",
+          "\"public\".\"carpark_dynamic\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "constraint \"carpark_dynamic_pkey\" on \"carpark_dynamic\""
+        }
+      },
+      {
+        "description": "verify constraint \"Carpark_dynamic_pkey\" no longer exists",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "Carpark_dynamic_pkey",
+          "public",
+          "\"public\".\"carpark_dynamic\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"Carpark_dynamic_pkey\" on \"carpark_dynamic\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.public.carpark_dynamic.Carpark_dynamic_carparkId_fkey.rename",
+    "label": "Rename foreign key \"Carpark_dynamic_carparkId_fkey\" to \"carpark_dynamic_carparkId_fkey\" on \"carpark_dynamic\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "carpark_dynamic_carparkId_fkey",
+        "table": "carpark_dynamic"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"Carpark_dynamic_carparkId_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "Carpark_dynamic_carparkId_fkey",
+          "public",
+          "\"public\".\"carpark_dynamic\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "constraint \"Carpark_dynamic_carparkId_fkey\" on \"carpark_dynamic\""
+        }
+      },
+      {
+        "description": "ensure constraint \"carpark_dynamic_carparkId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "carpark_dynamic_carparkId_fkey",
+          "public",
+          "\"public\".\"carpark_dynamic\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"carpark_dynamic_carparkId_fkey\" on \"carpark_dynamic\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "rename foreign key \"Carpark_dynamic_carparkId_fkey\" to \"carpark_dynamic_carparkId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"carpark_dynamic\" RENAME CONSTRAINT \"Carpark_dynamic_carparkId_fkey\" TO \"carpark_dynamic_carparkId_fkey\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify constraint \"carpark_dynamic_carparkId_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "carpark_dynamic_carparkId_fkey",
+          "public",
+          "\"public\".\"carpark_dynamic\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "constraint \"carpark_dynamic_carparkId_fkey\" on \"carpark_dynamic\""
+        }
+      },
+      {
+        "description": "verify constraint \"Carpark_dynamic_carparkId_fkey\" no longer exists",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "Carpark_dynamic_carparkId_fkey",
+          "public",
+          "\"public\".\"carpark_dynamic\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"Carpark_dynamic_carparkId_fkey\" on \"carpark_dynamic\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "index.public.carpark_dynamic.Carpark_dynamic_carparkId_idx_45fb0f63.rename",
+    "label": "Rename index \"Carpark_dynamic_carparkId_idx_45fb0f63\" to \"carpark_dynamic_carparkId_idx_45fb0f63\" on \"carpark_dynamic\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "carpark_dynamic_carparkId_idx_45fb0f63",
+        "table": "carpark_dynamic"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"Carpark_dynamic_carparkId_idx_45fb0f63\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Carpark_dynamic_carparkId_idx_45fb0f63\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "index \"Carpark_dynamic_carparkId_idx_45fb0f63\""
+        }
+      },
+      {
+        "description": "ensure index \"carpark_dynamic_carparkId_idx_45fb0f63\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"carpark_dynamic_carparkId_idx_45fb0f63\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"carpark_dynamic_carparkId_idx_45fb0f63\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "rename index \"Carpark_dynamic_carparkId_idx_45fb0f63\" to \"carpark_dynamic_carparkId_idx_45fb0f63\"",
+        "sql": "ALTER INDEX \"public\".\"Carpark_dynamic_carparkId_idx_45fb0f63\" RENAME TO \"carpark_dynamic_carparkId_idx_45fb0f63\"",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"carpark_dynamic_carparkId_idx_45fb0f63\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"carpark_dynamic_carparkId_idx_45fb0f63\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "index \"carpark_dynamic_carparkId_idx_45fb0f63\""
+        }
+      },
+      {
+        "description": "verify index \"Carpark_dynamic_carparkId_idx_45fb0f63\" no longer exists",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Carpark_dynamic_carparkId_idx_45fb0f63\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"Carpark_dynamic_carparkId_idx_45fb0f63\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "renameTable.Votings",
+    "label": "Rename table \"Votings\" to \"votings\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "votings"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"Votings\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Votings\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"Votings\""
+        }
+      },
+      {
+        "description": "ensure table \"votings\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"votings\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"votings\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "rename table \"Votings\" to \"votings\"",
+        "sql": "ALTER TABLE \"public\".\"Votings\" RENAME TO \"votings\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"votings\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"votings\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"votings\""
+        }
+      },
+      {
+        "description": "verify table \"Votings\" no longer exists",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Votings\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"Votings\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.public.votings.Votings_carparkId_lastUpdated_fkey.rename",
+    "label": "Rename foreign key \"Votings_carparkId_lastUpdated_fkey\" to \"votings_carparkId_lastUpdated_fkey\" on \"votings\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "votings_carparkId_lastUpdated_fkey",
+        "table": "votings"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"Votings_carparkId_lastUpdated_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "Votings_carparkId_lastUpdated_fkey",
+          "public",
+          "\"public\".\"votings\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "constraint \"Votings_carparkId_lastUpdated_fkey\" on \"votings\""
+        }
+      },
+      {
+        "description": "ensure constraint \"votings_carparkId_lastUpdated_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "votings_carparkId_lastUpdated_fkey",
+          "public",
+          "\"public\".\"votings\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"votings_carparkId_lastUpdated_fkey\" on \"votings\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "rename foreign key \"Votings_carparkId_lastUpdated_fkey\" to \"votings_carparkId_lastUpdated_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"votings\" RENAME CONSTRAINT \"Votings_carparkId_lastUpdated_fkey\" TO \"votings_carparkId_lastUpdated_fkey\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify constraint \"votings_carparkId_lastUpdated_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "votings_carparkId_lastUpdated_fkey",
+          "public",
+          "\"public\".\"votings\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "constraint \"votings_carparkId_lastUpdated_fkey\" on \"votings\""
+        }
+      },
+      {
+        "description": "verify constraint \"Votings_carparkId_lastUpdated_fkey\" no longer exists",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "Votings_carparkId_lastUpdated_fkey",
+          "public",
+          "\"public\".\"votings\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"Votings_carparkId_lastUpdated_fkey\" on \"votings\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "index.public.votings.Votings_carparkId_lastUpdated_idx_bdb92419.rename",
+    "label": "Rename index \"Votings_carparkId_lastUpdated_idx_bdb92419\" to \"votings_carparkId_lastUpdated_idx_bdb92419\" on \"votings\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "votings_carparkId_lastUpdated_idx_bdb92419",
+        "table": "votings"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"Votings_carparkId_lastUpdated_idx_bdb92419\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Votings_carparkId_lastUpdated_idx_bdb92419\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "index \"Votings_carparkId_lastUpdated_idx_bdb92419\""
+        }
+      },
+      {
+        "description": "ensure index \"votings_carparkId_lastUpdated_idx_bdb92419\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"votings_carparkId_lastUpdated_idx_bdb92419\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"votings_carparkId_lastUpdated_idx_bdb92419\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "rename index \"Votings_carparkId_lastUpdated_idx_bdb92419\" to \"votings_carparkId_lastUpdated_idx_bdb92419\"",
+        "sql": "ALTER INDEX \"public\".\"Votings_carparkId_lastUpdated_idx_bdb92419\" RENAME TO \"votings_carparkId_lastUpdated_idx_bdb92419\"",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"votings_carparkId_lastUpdated_idx_bdb92419\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"votings_carparkId_lastUpdated_idx_bdb92419\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "index \"votings_carparkId_lastUpdated_idx_bdb92419\""
+        }
+      },
+      {
+        "description": "verify index \"Votings_carparkId_lastUpdated_idx_bdb92419\" no longer exists",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Votings_carparkId_lastUpdated_idx_bdb92419\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"Votings_carparkId_lastUpdated_idx_bdb92419\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "dropDefault.carpark_static.id",
+    "label": "Drop default on \"carpark_static\".\"id\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "id",
+        "table": "carpark_static"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"id\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "carpark_static",
+          "id"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"id\" on \"carpark_static\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop default on \"id\"",
+        "sql": "ALTER TABLE \"public\".\"carpark_static\" ALTER COLUMN \"id\" DROP DEFAULT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"id\" has no default",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"column_default\" IS NULL)) AS \"result\"",
+        "params": [
+          "public",
+          "carpark_static",
+          "id"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "alterType.carpark_dynamic.carparkId",
+    "label": "Alter type of \"carpark_dynamic\".\"carparkId\" to text",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "carparkId",
+        "table": "carpark_dynamic"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"carparkId\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "carpark_dynamic",
+          "carparkId"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"carparkId\" on \"carpark_dynamic\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "alter type of \"carparkId\" to text",
+        "sql": "ALTER TABLE \"public\".\"carpark_dynamic\" ALTER COLUMN \"carparkId\" TYPE text USING \"carparkId\"::text"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"carparkId\" has type \"text\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "carpark_dynamic",
+          "carparkId",
+          "text"
+        ]
+      }
+    ],
+    "meta": {
+      "warning": "TABLE_REWRITE"
+    }
+  },
+  {
+    "id": "alterType.carpark_static.id",
+    "label": "Alter type of \"carpark_static\".\"id\" to text",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "id",
+        "table": "carpark_static"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"id\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "carpark_static",
+          "id"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"id\" on \"carpark_static\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "alter type of \"id\" to text",
+        "sql": "ALTER TABLE \"public\".\"carpark_static\" ALTER COLUMN \"id\" TYPE text USING \"id\"::text"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"id\" has type \"text\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "carpark_static",
+          "id",
+          "text"
+        ]
+      }
+    ],
+    "meta": {
+      "warning": "TABLE_REWRITE"
+    }
+  },
+  {
+    "id": "alterType.votings.carparkId",
+    "label": "Alter type of \"votings\".\"carparkId\" to text",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "carparkId",
+        "table": "votings"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"carparkId\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "votings",
+          "carparkId"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"carparkId\" on \"votings\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "alter type of \"carparkId\" to text",
+        "sql": "ALTER TABLE \"public\".\"votings\" ALTER COLUMN \"carparkId\" TYPE text USING \"carparkId\"::text"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"carparkId\" has type \"text\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "votings",
+          "carparkId",
+          "text"
+        ]
+      }
+    ],
+    "meta": {
+      "warning": "TABLE_REWRITE"
+    }
+  }
+]

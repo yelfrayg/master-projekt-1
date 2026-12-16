@@ -8,6 +8,7 @@ const totalCountElement = document.querySelector('.total-count')
 const occupancyLabelElement = document.querySelector('.occupancy-label')
 const occupancyBarFillElement = document.querySelector('.occupancy-bar-fill')
 const nearbyList = document.querySelector('.nearby-list')
+const sideBarCloseBtn = document.querySelector('.sidebar-close')
 
 const WIESBADEN_COORDS = [50.082, 8.24]
 const map = L.map('map').setView(WIESBADEN_COORDS, 14)
@@ -24,23 +25,26 @@ maplibreGL({ style: 'https://tiles.openfreemap.org/styles/fiord' }).addTo(map)
 document.addEventListener('DOMContentLoaded', async () => {
     const parkingData = await getParkingData()
     console.log('Parking data:', parkingData)
-    console.log('Länge: ', parkingData.data.carparks.length)
 
-    parkingData.data.carparks.forEach(parking => {
-        // console.log('Parking: ', parking)
-        const marker = L.marker([parking.location.latitude, parking.location.longitude], { icon: icon }).addTo(map)
+    parkingData.data.statics.forEach(parking => {
+        // console.log('Parking: ', parkingData.data.statics)
+        const marker = L.marker([parking.location.coordinates[0], parking.location.coordinates[1]], { icon: icon }).addTo(map)
         marker.on("click", () => {
             infoPanel.classList.add('visible')
-            map.setView([parking.location.latitude, parking.location.longitude], 16);
+            map.setView([parking.location.coordinates[0], parking.location.coordinates[1]], 16);
             updateParkingInfo(parking)
-            updateNearbyList(parkingData.data.carparks, parking)
+            updateNearbyList(parkingData.data.statics, parking)
         });
     })
 
     map.on('click', () => {
         infoPanel.classList.remove('visible')
+        document.title = 'Karte'
     })
-
+    sideBarCloseBtn.addEventListener('click', () => {
+        infoPanel.classList.remove('visible')
+        document.title = 'Karte'
+    })
 })
 
 async function getParkingData() {
@@ -59,11 +63,12 @@ async function getParkingData() {
 function updateParkingInfo(parking) {
     // infoPanel.classList.remove('visible')
     console.log('Updating parking info for:', parking)
-    const rate = Math.round(parking.occupiedSpaces / parking.maximumCapacity * 100)
+    document.title = 'Info: ' + parking.name.replace('TG', 'Tiefgarage').replace('PG', 'Parkhaus').replace('PH', 'Parkhaus')
+    const rate = Math.round(50 / parking.capacity * 100)
     console.log(rate)
     titleElement.textContent = parking.name.replace('TG', 'Tiefgarage').replace('PG', 'Parkhaus').replace('PH', 'Parkhaus')
-    freeCountElement.textContent = (parking.maximumCapacity - parking.occupiedSpaces).toString()
-    totalCountElement.textContent = parking.maximumCapacity.toString()
+    freeCountElement.textContent = (parking.capacity - 50).toString()
+    totalCountElement.textContent = parking.capacity.toString()
     occupancyLabelElement.textContent = `${rate}% belegt`
     occupancyBarFillElement.style.width = `${rate}%`
     occupancyBarFillElement.classList.remove('low', 'medium', 'high')
@@ -79,22 +84,22 @@ function updateParkingInfo(parking) {
 function updateNearbyList(parkingData, selectedParking) {
     nearbyList.innerHTML = ''
     const nearbyParkings = parkingData
-        .filter(parking => parking.id !== selectedParking.id)
+        // .filter(parking => parking.id !== selectedParking.id)
         .map(parking => ({
             parking,
             distance: calculateDistance(
-                selectedParking.location.latitude,
-                selectedParking.location.longitude,
-                parking.location.latitude,
-                parking.location.longitude
+                selectedParking.location.coordinates[0],
+                selectedParking.location.coordinates[1],
+                parking.location.coordinates[0],
+                parking.location.coordinates[1]
             )
         }))
         .sort((a, b) => a.distance - b.distance)
         .map((parking, index) => ({ ...parking, index }))
 
     nearbyParkings.forEach(({ parking, distance, index }) => {
-        if(index >= 3) return;
-        const rate = Math.round(parking.occupiedSpaces / parking.maximumCapacity * 100)
+        if (index >= 3) return;
+        const rate = Math.round(50 / parking.capacity * 100)
         const li = document.createElement('li')
         li.classList.add('nearby-card')
         li.innerHTML = `
@@ -102,7 +107,7 @@ function updateNearbyList(parkingData, selectedParking) {
                 <h4>${parking.name.replace('TG', 'Tiefgarage').replace('PG', 'Parkhaus').replace('PH', 'Parkhaus')}</h4>
                 <span>${distance.toFixed(0)} m</span>
             </div>
-            <p>${parking.maximumCapacity - parking.occupiedSpaces} frei</p>
+            <p>${parking.capacity - 50} frei</p>
             <div class="occupancy-bar occupancy-bar-high" role="progressbar" aria-label="96 Prozent belegt" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${rate}">
                 <span class="occupancy-bar-fill" style="width: 0%"></span>
             </div>
