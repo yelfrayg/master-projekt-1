@@ -7,7 +7,7 @@
       }
     },
     "payloadPublication": {
-      "publicationTime": "2026-12-28T22:06:53.493789Z",
+      "publicationTime": "2026-12-28T22:28:56.558079Z",
       "publicationCreator": {
         "country": "de",
         "nationalIdentifier": "Landeshauptstadt Wiesbaden"
@@ -18,7 +18,7 @@
           "parkingTableReference": {
             "@_id": "de.DE-HE-WIB.Parkings",
             "@_targetClass": "ParkingTable",
-            "@_version": "1798495370"
+            "@_version": "1798496524"
           },
           "headerInformation": {
             "confidentiality": "noRestriction",
@@ -200,13 +200,13 @@
               "parkingRecordReference": {
                 "@_id": "PH08",
                 "@_targetClass": "ParkingRecord",
-                "@_version": "1798495178"
+                "@_version": "1798496139"
               },
-              "parkingStatusOriginTime": "2026-12-28T22:04:39.646Z",
+              "parkingStatusOriginTime": "2026-12-28T22:26:39.301Z",
               "parkingOccupancy": {
-                "parkingNumberOfOccupiedSpaces": 269,
-                "parkingNumberOfVehicles": 269,
-                "parkingOccupancy": 54.674797,
+                "parkingNumberOfOccupiedSpaces": 271,
+                "parkingNumberOfVehicles": 271,
+                "parkingOccupancy": 54.41767,
                 "parkingOccupancyTrend": "stable",
                 "vehicleCountAndRate": {
                   "vehicleCountWithinInterval": {
@@ -256,13 +256,13 @@
               "parkingRecordReference": {
                 "@_id": "PH10",
                 "@_targetClass": "ParkingRecord",
-                "@_version": "1798495067"
+                "@_version": "1798496523"
               },
-              "parkingStatusOriginTime": "2026-12-28T21:57:47.254Z",
+              "parkingStatusOriginTime": "2026-12-28T22:21:08.419Z",
               "parkingOccupancy": {
-                "parkingNumberOfOccupiedSpaces": 59,
-                "parkingNumberOfVehicles": 59,
-                "parkingOccupancy": 10.8058605,
+                "parkingNumberOfOccupiedSpaces": 52,
+                "parkingNumberOfVehicles": 52,
+                "parkingOccupancy": 9.523809,
                 "parkingOccupancyTrend": "stable",
                 "vehicleCountAndRate": {
                   "vehicleCountWithinInterval": {
@@ -271,7 +271,7 @@
                       "vehicleCount": 0
                     },
                     "numberOfOutgoingVehicles": {
-                      "vehicleCount": 1
+                      "vehicleCount": 0
                     }
                   }
                 }
@@ -284,14 +284,14 @@
               "parkingRecordReference": {
                 "@_id": "PH11",
                 "@_targetClass": "ParkingRecord",
-                "@_version": "1798495258"
+                "@_version": "1798496524"
               },
-              "parkingStatusOriginTime": "2026-12-28T22:00:58.422Z",
+              "parkingStatusOriginTime": "2026-12-28T22:22:03.804Z",
               "parkingOccupancy": {
-                "parkingNumberOfOccupiedSpaces": 46,
-                "parkingNumberOfVehicles": 46,
-                "parkingOccupancy": 19.166666,
-                "parkingOccupancyTrend": "increasing",
+                "parkingNumberOfOccupiedSpaces": 39,
+                "parkingNumberOfVehicles": 39,
+                "parkingOccupancy": 16.25,
+                "parkingOccupancyTrend": "stable",
                 "vehicleCountAndRate": {
                   "vehicleCountWithinInterval": {
                     "measurementInterval": 15,
@@ -312,13 +312,13 @@
               "parkingRecordReference": {
                 "@_id": "PH12",
                 "@_targetClass": "ParkingRecord",
-                "@_version": "1798495370"
+                "@_version": "1798496524"
               },
-              "parkingStatusOriginTime": "2026-12-28T22:04:39.580Z",
+              "parkingStatusOriginTime": "2026-12-28T22:25:44.337Z",
               "parkingOccupancy": {
-                "parkingNumberOfOccupiedSpaces": 83,
-                "parkingNumberOfVehicles": 83,
-                "parkingOccupancy": 19.036697,
+                "parkingNumberOfOccupiedSpaces": 77,
+                "parkingNumberOfVehicles": 77,
+                "parkingOccupancy": 17.660551,
                 "parkingOccupancyTrend": "stable",
                 "vehicleCountAndRate": {
                   "vehicleCountWithinInterval": {

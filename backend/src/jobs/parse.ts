@@ -7,7 +7,8 @@ const parser = new XMLParser({
 });
 
 export function XmltoJson(xmlString: string): any {
-    console.log(parser.parse(xmlString));
+    // console.log(parser.parse(xmlString));
     // Output in Datei schreiben
-    writeFileSync("output.json", JSON.stringify(parser.parse(xmlString), null, 2));
+    return parser.parse(xmlString);
+    // writeFileSync("output.json", JSON.stringify(parser.parse(xmlString), null, 2));
 }
