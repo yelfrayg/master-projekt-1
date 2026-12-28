@@ -1,0 +1,393 @@
+{
+  "d2LogicalModel": {
+    "exchange": {
+      "supplierIdentification": {
+        "country": "de",
+        "nationalIdentifier": "Landeshauptstadt Wiesbaden"
+      }
+    },
+    "payloadPublication": {
+      "publicationTime": "2026-12-28T22:06:53.493789Z",
+      "publicationCreator": {
+        "country": "de",
+        "nationalIdentifier": "Landeshauptstadt Wiesbaden"
+      },
+      "genericPublicationName": "ParkingStatusPublication",
+      "genericPublicationExtension": {
+        "parkingStatusPublication": {
+          "parkingTableReference": {
+            "@_id": "de.DE-HE-WIB.Parkings",
+            "@_targetClass": "ParkingTable",
+            "@_version": "1798495370"
+          },
+          "headerInformation": {
+            "confidentiality": "noRestriction",
+            "informationStatus": "real"
+          },
+          "parkingRecordStatus": [
+            {
+              "parkingRecordReference": {
+                "@_id": "PH01",
+                "@_targetClass": "ParkingRecord",
+                "@_version": "1798474589"
+              },
+              "parkingStatusOriginTime": "2026-12-28T16:16:29.639Z",
+              "parkingOccupancy": {
+                "parkingNumberOfOccupiedSpaces": 174,
+                "parkingNumberOfVehicles": 174,
+                "parkingOccupancy": 24.857143,
+                "parkingOccupancyTrend": "stable",
+                "vehicleCountAndRate": {
+                  "vehicleCountWithinInterval": {
+                    "measurementInterval": 15,
+                    "numberOfIncomingVehicles": {
+                      "vehicleCount": 0
+                    },
+                    "numberOfOutgoingVehicles": {
+                      "vehicleCount": 0
+                    }
+                  }
+                }
+              },
+              "parkingSiteStatus": "spacesAvailable",
+              "parkingSiteOpeningStatus": "open",
+              "@_xsi:type": "ParkingSiteStatus"
+            },
+            {
+              "parkingRecordReference": {
+                "@_id": "PH02",
+                "@_targetClass": "ParkingRecord",
+                "@_version": "1798474587"
+              },
+              "parkingStatusOriginTime": "2026-12-28T16:16:01.009Z",
+              "parkingOccupancy": {
+                "parkingNumberOfOccupiedSpaces": 0,
+                "parkingNumberOfVehicles": 0,
+                "parkingOccupancy": 0,
+                "parkingOccupancyTrend": "stable",
+                "vehicleCountAndRate": {
+                  "vehicleCountWithinInterval": {
+                    "measurementInterval": 15,
+                    "numberOfIncomingVehicles": {
+                      "vehicleCount": 0
+                    },
+                    "numberOfOutgoingVehicles": {
+                      "vehicleCount": 0
+                    }
+                  }
+                }
+              },
+              "parkingSiteStatus": "spacesAvailable",
+              "parkingSiteOpeningStatus": "open",
+              "@_xsi:type": "ParkingSiteStatus"
+            },
+            {
+              "parkingRecordReference": {
+                "@_id": "PH03",
+                "@_targetClass": "ParkingRecord",
+                "@_version": "1798495316"
+              },
+              "parkingStatusOriginTime": "2026-12-28T22:00:58.986Z",
+              "parkingOccupancy": {
+                "parkingNumberOfOccupiedSpaces": 166,
+                "parkingNumberOfVehicles": 166,
+                "parkingOccupancy": 20.75,
+                "parkingOccupancyTrend": "stable",
+                "vehicleCountAndRate": {
+                  "vehicleCountWithinInterval": {
+                    "measurementInterval": 15,
+                    "numberOfIncomingVehicles": {
+                      "vehicleCount": 0
+                    },
+                    "numberOfOutgoingVehicles": {
+                      "vehicleCount": 0
+                    }
+                  }
+                }
+              },
+              "parkingSiteStatus": "spacesAvailable",
+              "parkingSiteOpeningStatus": "open",
+              "@_xsi:type": "ParkingSiteStatus"
+            },
+            {
+              "parkingRecordReference": {
+                "@_id": "PH04",
+                "@_targetClass": "ParkingRecord",
+                "@_version": "1795661618"
+              },
+              "parkingStatusOriginTime": "2026-11-26T02:53:01.962Z",
+              "parkingOccupancy": {
+                "parkingNumberOfOccupiedSpaces": 1,
+                "parkingNumberOfVehicles": 1,
+                "parkingOccupancy": 0.5952381,
+                "parkingOccupancyTrend": "stable",
+                "vehicleCountAndRate": {
+                  "vehicleCountWithinInterval": {
+                    "measurementInterval": 0
+                  }
+                }
+              },
+              "parkingSiteStatus": "spacesAvailable",
+              "parkingSiteOpeningStatus": "closed",
+              "@_xsi:type": "ParkingSiteStatus"
+            },
+            {
+              "parkingRecordReference": {
+                "@_id": "PH05",
+                "@_targetClass": "ParkingRecord",
+                "@_version": "1798491599"
+              },
+              "parkingStatusOriginTime": "2026-11-26T02:53:01.963Z",
+              "parkingOccupancy": {
+                "parkingNumberOfOccupiedSpaces": 0,
+                "parkingNumberOfVehicles": 0,
+                "parkingOccupancyTrend": "unknown",
+                "vehicleCountAndRate": {
+                  "vehicleCountWithinInterval": {
+                    "measurementInterval": 0
+                  }
+                }
+              },
+              "parkingSiteStatus": "unknown",
+              "parkingSiteOpeningStatus": "closed",
+              "@_xsi:type": "ParkingSiteStatus"
+            },
+            {
+              "parkingRecordReference": {
+                "@_id": "PH06",
+                "@_targetClass": "ParkingRecord",
+                "@_version": "1798491599"
+              },
+              "parkingStatusOriginTime": "2026-12-28T06:00:00.014Z",
+              "parkingOccupancy": {
+                "parkingNumberOfOccupiedSpaces": 0,
+                "parkingNumberOfVehicles": 0,
+                "parkingOccupancy": 0,
+                "parkingOccupancyTrend": "stable",
+                "vehicleCountAndRate": {
+                  "vehicleCountWithinInterval": {
+                    "measurementInterval": 0
+                  }
+                }
+              },
+              "parkingSiteStatus": "spacesAvailable",
+              "parkingSiteOpeningStatus": "closed",
+              "@_xsi:type": "ParkingSiteStatus"
+            },
+            {
+              "parkingRecordReference": {
+                "@_id": "PH07",
+                "@_targetClass": "ParkingRecord",
+                "@_version": "1798495199"
+              },
+              "parkingStatusOriginTime": "2026-12-28T16:16:44.090Z",
+              "parkingOccupancy": {
+                "parkingNumberOfOccupiedSpaces": 61,
+                "parkingNumberOfVehicles": 61,
+                "parkingOccupancy": 25.20661,
+                "parkingOccupancyTrend": "stable",
+                "vehicleCountAndRate": {
+                  "vehicleCountWithinInterval": {
+                    "measurementInterval": 0
+                  }
+                }
+              },
+              "parkingSiteStatus": "spacesAvailable",
+              "parkingSiteOpeningStatus": "closed",
+              "@_xsi:type": "ParkingSiteStatus"
+            },
+            {
+              "parkingRecordReference": {
+                "@_id": "PH08",
+                "@_targetClass": "ParkingRecord",
+                "@_version": "1798495178"
+              },
+              "parkingStatusOriginTime": "2026-12-28T22:04:39.646Z",
+              "parkingOccupancy": {
+                "parkingNumberOfOccupiedSpaces": 269,
+                "parkingNumberOfVehicles": 269,
+                "parkingOccupancy": 54.674797,
+                "parkingOccupancyTrend": "stable",
+                "vehicleCountAndRate": {
+                  "vehicleCountWithinInterval": {
+                    "measurementInterval": 15,
+                    "numberOfIncomingVehicles": {
+                      "vehicleCount": 0
+                    },
+                    "numberOfOutgoingVehicles": {
+                      "vehicleCount": 0
+                    }
+                  }
+                }
+              },
+              "parkingSiteStatus": "spacesAvailable",
+              "parkingSiteOpeningStatus": "open",
+              "@_xsi:type": "ParkingSiteStatus"
+            },
+            {
+              "parkingRecordReference": {
+                "@_id": "PH09",
+                "@_targetClass": "ParkingRecord",
+                "@_version": "1797850678"
+              },
+              "parkingStatusOriginTime": "2026-12-21T10:57:58.284Z",
+              "parkingOccupancy": {
+                "parkingNumberOfOccupiedSpaces": 345,
+                "parkingNumberOfVehicles": 345,
+                "parkingOccupancy": 97.1831,
+                "parkingOccupancyTrend": "unknown",
+                "vehicleCountAndRate": {
+                  "vehicleCountWithinInterval": {
+                    "measurementInterval": 15,
+                    "numberOfIncomingVehicles": {
+                      "vehicleCount": 0
+                    },
+                    "numberOfOutgoingVehicles": {
+                      "vehicleCount": 0
+                    }
+                  }
+                }
+              },
+              "parkingSiteStatus": "almostFull",
+              "parkingSiteOpeningStatus": "open",
+              "@_xsi:type": "ParkingSiteStatus"
+            },
+            {
+              "parkingRecordReference": {
+                "@_id": "PH10",
+                "@_targetClass": "ParkingRecord",
+                "@_version": "1798495067"
+              },
+              "parkingStatusOriginTime": "2026-12-28T21:57:47.254Z",
+              "parkingOccupancy": {
+                "parkingNumberOfOccupiedSpaces": 59,
+                "parkingNumberOfVehicles": 59,
+                "parkingOccupancy": 10.8058605,
+                "parkingOccupancyTrend": "stable",
+                "vehicleCountAndRate": {
+                  "vehicleCountWithinInterval": {
+                    "measurementInterval": 15,
+                    "numberOfIncomingVehicles": {
+                      "vehicleCount": 0
+                    },
+                    "numberOfOutgoingVehicles": {
+                      "vehicleCount": 1
+                    }
+                  }
+                }
+              },
+              "parkingSiteStatus": "spacesAvailable",
+              "parkingSiteOpeningStatus": "open",
+              "@_xsi:type": "ParkingSiteStatus"
+            },
+            {
+              "parkingRecordReference": {
+                "@_id": "PH11",
+                "@_targetClass": "ParkingRecord",
+                "@_version": "1798495258"
+              },
+              "parkingStatusOriginTime": "2026-12-28T22:00:58.422Z",
+              "parkingOccupancy": {
+                "parkingNumberOfOccupiedSpaces": 46,
+                "parkingNumberOfVehicles": 46,
+                "parkingOccupancy": 19.166666,
+                "parkingOccupancyTrend": "increasing",
+                "vehicleCountAndRate": {
+                  "vehicleCountWithinInterval": {
+                    "measurementInterval": 15,
+                    "numberOfIncomingVehicles": {
+                      "vehicleCount": 0
+                    },
+                    "numberOfOutgoingVehicles": {
+                      "vehicleCount": 0
+                    }
+                  }
+                }
+              },
+              "parkingSiteStatus": "spacesAvailable",
+              "parkingSiteOpeningStatus": "open",
+              "@_xsi:type": "ParkingSiteStatus"
+            },
+            {
+              "parkingRecordReference": {
+                "@_id": "PH12",
+                "@_targetClass": "ParkingRecord",
+                "@_version": "1798495370"
+              },
+              "parkingStatusOriginTime": "2026-12-28T22:04:39.580Z",
+              "parkingOccupancy": {
+                "parkingNumberOfOccupiedSpaces": 83,
+                "parkingNumberOfVehicles": 83,
+                "parkingOccupancy": 19.036697,
+                "parkingOccupancyTrend": "stable",
+                "vehicleCountAndRate": {
+                  "vehicleCountWithinInterval": {
+                    "measurementInterval": 15,
+                    "numberOfIncomingVehicles": {
+                      "vehicleCount": 0
+                    },
+                    "numberOfOutgoingVehicles": {
+                      "vehicleCount": 0
+                    }
+                  }
+                }
+              },
+              "parkingSiteStatus": "spacesAvailable",
+              "parkingSiteOpeningStatus": "open",
+              "@_xsi:type": "ParkingSiteStatus"
+            },
+            {
+              "parkingRecordReference": {
+                "@_id": "PH13",
+                "@_targetClass": "ParkingRecord",
+                "@_version": "1798474597"
+              },
+              "parkingStatusOriginTime": "2026-12-28T16:16:36.881Z",
+              "parkingOccupancy": {
+                "parkingNumberOfOccupiedSpaces": 0,
+                "parkingNumberOfVehicles": 0,
+                "parkingOccupancy": 0,
+                "parkingOccupancyTrend": "stable",
+                "vehicleCountAndRate": {
+                  "vehicleCountWithinInterval": {
+                    "measurementInterval": 0
+                  }
+                }
+              },
+              "parkingSiteStatus": "spacesAvailable",
+              "parkingSiteOpeningStatus": "open",
+              "@_xsi:type": "ParkingSiteStatus"
+            },
+            {
+              "parkingRecordReference": {
+                "@_id": "PH14",
+                "@_targetClass": "ParkingRecord",
+                "@_version": "1798487491"
+              },
+              "parkingStatusOriginTime": "2026-12-28T19:50:36.881Z",
+              "parkingOccupancy": {
+                "parkingNumberOfOccupiedSpaces": 0,
+                "parkingNumberOfVehicles": 0,
+                "parkingOccupancy": 0,
+                "parkingOccupancyTrend": "stable",
+                "vehicleCountAndRate": {
+                  "vehicleCountWithinInterval": {
+                    "measurementInterval": 0
+                  }
+                }
+              },
+              "parkingSiteStatus": "spacesAvailable",
+              "parkingSiteOpeningStatus": "open",
+              "@_xsi:type": "ParkingSiteStatus"
+            }
+          ]
+        }
+      },
+      "@_xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
+      "@_lang": "de",
+      "@_xsi:type": "GenericPublication"
+    },
+    "@_modelBaseVersion": "2",
+    "@_xmlns": "http://datex2.eu/schema/2/2_0"
+  }
+}

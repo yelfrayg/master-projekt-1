@@ -28,6 +28,9 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     parkingData.data.statics.forEach(parking => {
         // console.log('Parking: ', parkingData.data.statics)
+        console.log('Parkingspots: ', parking.capacity)
+        console.log('Null Pätze: ', parking.capacity == 0)
+        // if (!parking.location || !parking.location.coordinates) return;
         const marker = L.marker([parking.location.coordinates[0], parking.location.coordinates[1]], { icon: icon }).addTo(map)
         marker.on("click", () => {
             infoPanel.classList.add('visible')
@@ -98,7 +101,8 @@ function updateNearbyList(parkingData, selectedParking) {
         .map((parking, index) => ({ ...parking, index }))
 
     nearbyParkings.forEach(({ parking, distance, index }) => {
-        if (index >= 3) return;
+        if (parking.id === selectedParking.id) return;
+        if (index >= 4) return;
         const rate = Math.round(50 / parking.capacity * 100)
         const li = document.createElement('li')
         li.classList.add('nearby-card')
