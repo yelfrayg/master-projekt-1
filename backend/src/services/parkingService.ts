@@ -22,10 +22,14 @@ export async function getStatics() {
 export async function getDynamics(id: string) {
     try {
         const oneWeekAgo = new Date();
+        oneWeekAgo.setDate(oneWeekAgo.getDate() - 7);
         const dynamics = await db.orm.public.carpark_dynamic
             .where((c) => c.carparkId.eq(id))
-            .where((c) => c.lastUpdated.lte(oneWeekAgo))
-            .all();
+            .where((c) => c.lastUpdated.gte(oneWeekAgo))
+            .aggregate((a) => ({
+                occupancy: a.avg("occupancy"),
+                count: a.count(),
+            }))
         return {
             success: true,
             data: dynamics,

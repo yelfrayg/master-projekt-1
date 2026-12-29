@@ -20,22 +20,34 @@ const icon = L.icon({
     popupAnchor: [0, -48]
 })
 
+const iconActive = L.icon({
+    iconUrl: '/images/p-marker-active.svg',
+    iconSize: [48, 48],
+    iconAnchor: [24, 48],
+    popupAnchor: [0, -48]
+})
+
 maplibreGL({ style: 'https://tiles.openfreemap.org/styles/fiord' }).addTo(map)
 
 document.addEventListener('DOMContentLoaded', async () => {
     const parkingData = await getParkingData()
     console.log('Parking data:', parkingData)
+    const markers = []
 
     parkingData.data.statics.forEach(parking => {
         // console.log('Parking: ', parkingData.data.statics)
-        console.log('Parkingspots: ', parking.capacity)
-        console.log('Null Pätze: ', parking.capacity == 0)
         // if (!parking.location || !parking.location.coordinates) return;
-        const marker = L.marker([parking.location.coordinates[0], parking.location.coordinates[1]], { icon: icon }).addTo(map)
-        marker.on("click", () => {
+        const marker = L.marker([parking.location.coordinates[0], parking.location.coordinates[1]], { icon: icon }, { id: parking.id }).addTo(map)
+        markers.push(marker)
+        marker.on("click", async () => {
             infoPanel.classList.add('visible')
+            markers.forEach(marker => marker.setIcon(icon))
+            marker.setIcon(iconActive)
             map.setView([parking.location.coordinates[0], parking.location.coordinates[1]], 16);
-            updateParkingInfo(parking)
+            
+            const d = await getParkingDynamics(parking.id)
+            console.log('Free spaces for ', parking.id, ':', d.data.occupancy)
+            updateParkingInfo(parking, d.data.occupancy)
             updateNearbyList(parkingData.data.statics, parking)
         });
     })
@@ -43,10 +55,12 @@ document.addEventListener('DOMContentLoaded', async () => {
     map.on('click', () => {
         infoPanel.classList.remove('visible')
         document.title = 'Karte'
+        markers.forEach(marker => marker.setIcon(icon))
     })
     sideBarCloseBtn.addEventListener('click', () => {
         infoPanel.classList.remove('visible')
         document.title = 'Karte'
+        markers.forEach(marker => marker.setIcon(icon))
     })
 })
 
@@ -63,14 +77,14 @@ async function getParkingData() {
     }
 }
 
-function updateParkingInfo(parking) {
+function updateParkingInfo(parking, occupancy) {
     // infoPanel.classList.remove('visible')
     console.log('Updating parking info for:', parking)
     document.title = 'Info: ' + parking.name.replace('TG', 'Tiefgarage').replace('PG', 'Parkhaus').replace('PH', 'Parkhaus')
-    const rate = Math.round(50 / parking.capacity * 100)
+    const rate = Math.round(occupancy / parking.capacity * 100)
     console.log(rate)
     titleElement.textContent = parking.name.replace('TG', 'Tiefgarage').replace('PG', 'Parkhaus').replace('PH', 'Parkhaus')
-    freeCountElement.textContent = (parking.capacity - 50).toString()
+    freeCountElement.textContent = Math.round(parking.capacity - occupancy).toString()
     totalCountElement.textContent = parking.capacity.toString()
     occupancyLabelElement.textContent = `${rate}% belegt`
     occupancyBarFillElement.style.width = `${rate}%`
@@ -140,4 +154,17 @@ function calculateDistance(lat1, lon1, lat2, lon2) {
     const a = Math.sin(Δφ / 2) * Math.sin(Δφ / 2) + Math.cos(φ1) * Math.cos(φ2) * Math.sin(Δλ / 2) * Math.sin(Δλ / 2);
     const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
     return R * c;
+}
+
+async function getParkingDynamics(parkingId) {
+    try {
+        const response = await fetch(`/api/parking/d/${parkingId}`)
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`)
+        }
+        return await response.json()
+    }
+    catch (error) {
+        console.error('Error fetching parking dynamics:', error)
+    }
 }
