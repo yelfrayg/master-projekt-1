@@ -35,19 +35,17 @@ document.addEventListener('DOMContentLoaded', async () => {
     const markers = []
 
     parkingData.data.statics.forEach(parking => {
-        // console.log('Parking: ', parkingData.data.statics)
+        console.log('Parking: ', parkingData.data.statics)
         // if (!parking.location || !parking.location.coordinates) return;
-        const marker = L.marker([parking.location.coordinates[0], parking.location.coordinates[1]], { icon: icon }, { id: parking.id }).addTo(map)
+        const marker = L.marker([parking.location.coordinates[0], parking.location.coordinates[1]], { icon: icon }, { id: parking.id }, { freeSpaces: parking.currentFreeSpaces }).addTo(map)
         markers.push(marker)
         marker.on("click", async () => {
             infoPanel.classList.add('visible')
             markers.forEach(marker => marker.setIcon(icon))
             marker.setIcon(iconActive)
             map.setView([parking.location.coordinates[0], parking.location.coordinates[1]], 16);
-            
-            const d = await getParkingDynamics(parking.id)
-            console.log('Free spaces for ', parking.id, ':', d.data.occupancy)
-            updateParkingInfo(parking, d.data.occupancy)
+
+            updateParkingInfo(parking)
             updateNearbyList(parkingData.data.statics, parking)
         });
     })
@@ -77,15 +75,22 @@ async function getParkingData() {
     }
 }
 
-function updateParkingInfo(parking, occupancy) {
+function updateParkingInfo(parking) {
     // infoPanel.classList.remove('visible')
-    console.log('Updating parking info for:', parking)
+    // console.log('Updating parking info for:', parking)
     document.title = 'Info: ' + parking.name.replace('TG', 'Tiefgarage').replace('PG', 'Parkhaus').replace('PH', 'Parkhaus')
-    const rate = Math.round(occupancy / parking.capacity * 100)
-    console.log(rate)
+    const availability = getAvailability(parking)
     titleElement.textContent = parking.name.replace('TG', 'Tiefgarage').replace('PG', 'Parkhaus').replace('PH', 'Parkhaus')
-    freeCountElement.textContent = Math.round(parking.capacity - occupancy).toString()
+    freeCountElement.textContent = availability ? availability.freeSpaces.toString() : '–'
     totalCountElement.textContent = parking.capacity.toString()
+    if (!availability) {
+        occupancyLabelElement.textContent = 'Keine aktuellen Daten'
+        occupancyBarFillElement.style.width = '0%'
+        occupancyBarFillElement.classList.remove('low', 'medium', 'high')
+        return
+    }
+
+    const rate = availability.occupancyRate
     occupancyLabelElement.textContent = `${rate}% belegt`
     occupancyBarFillElement.style.width = `${rate}%`
     occupancyBarFillElement.classList.remove('low', 'medium', 'high')
@@ -101,7 +106,6 @@ function updateParkingInfo(parking, occupancy) {
 function updateNearbyList(parkingData, selectedParking) {
     nearbyList.innerHTML = ''
     const nearbyParkings = parkingData
-        // .filter(parking => parking.id !== selectedParking.id)
         .map(parking => ({
             parking,
             distance: calculateDistance(
@@ -117,7 +121,8 @@ function updateNearbyList(parkingData, selectedParking) {
     nearbyParkings.forEach(({ parking, distance, index }) => {
         if (parking.id === selectedParking.id) return;
         if (index >= 4) return;
-        const rate = Math.round(50 / parking.capacity * 100)
+        const availability = getAvailability(parking)
+        const rate = availability ? availability.occupancyRate : 0
         const li = document.createElement('li')
         li.classList.add('nearby-card')
         li.innerHTML = `
@@ -125,8 +130,8 @@ function updateNearbyList(parkingData, selectedParking) {
                 <h4>${parking.name.replace('TG', 'Tiefgarage').replace('PG', 'Parkhaus').replace('PH', 'Parkhaus')}</h4>
                 <span>${distance.toFixed(0)} m</span>
             </div>
-            <p>${parking.capacity - 50} frei</p>
-            <div class="occupancy-bar occupancy-bar-high" role="progressbar" aria-label="96 Prozent belegt" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${rate}">
+            <p>${availability ? `${availability.freeSpaces} frei` : 'Keine aktuellen Daten'}</p>
+            <div class="occupancy-bar occupancy-bar-high" role="progressbar" aria-label="${availability ? `${rate}% belegt` : 'Keine aktuellen Daten'}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${rate}">
                 <span class="occupancy-bar-fill" style="width: 0%"></span>
             </div>
         `;
@@ -135,14 +140,29 @@ function updateNearbyList(parkingData, selectedParking) {
         void fill.offsetWidth
         fill.style.width = `${rate}%`
         fill.classList.remove('low', 'medium', 'high')
-        if (rate < 50) {
-            fill.classList.add('low')
-        } else if (rate < 80) {
-            fill.classList.add('medium')
-        } else {
-            fill.classList.add('high')
+        if (availability) {
+            if (rate < 50) {
+                fill.classList.add('low')
+            } else if (rate < 80) {
+                fill.classList.add('medium')
+            } else {
+                fill.classList.add('high')
+            }
         }
     })
+}
+
+function getAvailability(parking) {
+    if (!Number.isFinite(parking.capacity) || parking.capacity <= 0 ||
+        !Number.isFinite(parking.currentFreeSpaces)) {
+        return null
+    }
+
+    const freeSpaces = Math.round(Math.max(0, Math.min(parking.currentFreeSpaces, parking.capacity)))
+    return {
+        freeSpaces,
+        occupancyRate: Math.round((parking.capacity - freeSpaces) / parking.capacity * 100)
+    }
 }
 
 function calculateDistance(lat1, lon1, lat2, lon2) {
@@ -154,17 +174,4 @@ function calculateDistance(lat1, lon1, lat2, lon2) {
     const a = Math.sin(Δφ / 2) * Math.sin(Δφ / 2) + Math.cos(φ1) * Math.cos(φ2) * Math.sin(Δλ / 2) * Math.sin(Δλ / 2);
     const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
     return R * c;
-}
-
-async function getParkingDynamics(parkingId) {
-    try {
-        const response = await fetch(`/api/parking/d/${parkingId}`)
-        if (!response.ok) {
-            throw new Error(`HTTP error! status: ${response.status}`)
-        }
-        return await response.json()
-    }
-    catch (error) {
-        console.error('Error fetching parking dynamics:', error)
-    }
 }
