@@ -92,7 +92,7 @@ export async function writeDynamics(data: any) {
             flag: "SUCCESS",
         }));
 
-        const count = await db.orm.public.carpark_dynamic.createAndCount(rows);
+        await db.orm.public.carpark_dynamic.createAndCount(rows);
 
         return {
             success: true,

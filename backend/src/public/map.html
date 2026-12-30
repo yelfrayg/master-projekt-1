@@ -35,17 +35,6 @@
             <span class="heading">
                 <h1>Parkhäuser Wiesbaden</h1>
             </span>
-            <span class="time">
-                <input
-                    type="time"
-                    list="timelist"
-                    name="time"
-                    id="time"
-                    step="900"
-                    value="12:00"
-                    min="19:45"
-                />
-            </span>
         </header>
         <aside class="sidebar" aria-labelledby="parking-title">
             <div class="sidebar-header">
@@ -53,13 +42,37 @@
                     <h2 id="parking-title">XX XXXXXXX</h2>
                     <p class="parking-address">Wiesbaden, Hessen</p>
                 </div>
-                <button
-                    class="sidebar-close"
-                    type="button"
-                    aria-label="Details schließen"
-                >
-                    x
-                </button>
+                <div class="btn-wrapper">
+                    <button
+                        class="forecast-open sidebar-btn active"
+                        type="button"
+                        aria-label="Prognose öffnen"
+                        title="Prognose starten"
+                    >
+                        <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            viewBox="0 0 24 24"
+                        >
+                            <path
+                                d="M9,3V1h6V3H9ZM8.51,21.29q-1.64-0.71-2.86-1.94T3.71,16.49T3,13T3.71,9.51T5.65,6.65Q6.88,5.43 8.51,4.71T12,4q1.55,0 2.98,0.5t2.68,1.45l1.4-1.4l1.4,1.4l-1.4,1.4Q20,8.6 20.5,10.02T21,13q0,1.85-0.71,3.49t-1.94,2.86t-2.86,1.94T12,22T8.51,21.29Zm8.44-3.34Q19,15.9 19,13T16.95,8.05T12,6T7.05,8.05T5,13t2.05,4.95T12,20t4.95-2.05ZM12,13Zm-2,4l6-4L10,9v8Z"
+                            />
+                        </svg>
+                    </button>
+                    <button
+                        class="sidebar-close sidebar-btn"
+                        type="button"
+                        aria-label="Details schließen"
+                    >
+                        <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            viewBox="0 0 24 24"
+                        >
+                            <path
+                                d="M6.4,19L5,17.6L10.6,12L5,6.4L6.4,5L12,10.6L17.6,5L19,6.4L13.4,12L19,17.6L17.6,19L12,13.4L6.4,19Z"
+                            />
+                        </svg>
+                    </button>
+                </div>
             </div>
 
             <section class="parking-summary">
@@ -82,7 +95,25 @@
                 <strong>Alternative:</strong> Parkhaus Coulinstraße hat 260 freie Plätze, ca. 3 Min. zu Fuß.
             </p> -->
 
-            <section class="nearby-section" aria-labelledby="nearby-title">
+            <section class="forecast-container">
+                <div class="text-wrapper">
+                    <h2 class="forecast-title">
+                        Auslastung der nächsten Stunden
+                    </h2>
+                    <p class="forecast-text">
+                        Prognose basiert auf historischen Daten.
+                    </p>
+                </div>
+                <div class="time-btns">
+                    <button class="time-btn time-first active">1 Std.</button>
+                    <button class="time-btn time-second">3 Std.</button>
+                    <button class="time-btn time-third">6 Std.</button>
+                    <button class="close"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.4,19L5,17.6L10.6,12L5,6.4L6.4,5L12,10.6L17.6,5L19,6.4L13.4,12L19,17.6L17.6,19L12,13.4L6.4,19Z"/></svg></button>
+                </div>
+                <div class="chart-container"></div>
+            </section>
+
+            <section class="nearby-section" style="display: none;" aria-labelledby="nearby-title">
                 <h3 id="nearby-title">In der Nähe</h3>
                 <ul class="nearby-list">
                     <li class="nearby-card">
