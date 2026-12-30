@@ -78,9 +78,9 @@ export async function writeDynamics(data: any) {
             model.payloadPublication?.genericPublicationExtension
                 ?.parkingStatusPublication?.parkingRecordStatus;
 
-        console.log("Writing dynamic data:", currentRecords);
+        // console.log("Writing dynamic data:", currentRecords);
 
-        // Letzte ViertelStunde der aktuellen Stunde. Also aus 12:43 wird 12:30. Aus 12:15 wird 12:15. Aus 12:00 wird 12:00. Aus 12:59 wird 12:45.
+        // Letzte Viertelstunde der aktuellen Stunde. Also aus 12:43 wird 12:30. Aus 12:15 wird 12:15. Aus 12:00 wird 12:00. Aus 12:59 wird 12:45.
         const now = new Date();
         now.setMinutes(Math.floor(now.getMinutes() / 15) * 15, 0, 0); // Minuten, Sekunden, ms
 

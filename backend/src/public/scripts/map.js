@@ -1,5 +1,6 @@
 import * as L from 'leaflet'
 import { maplibreGL } from 'https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.4/dist/leaflet-maplibre-gl.mjs'
+import { renderChart } from './chart.js'
 
 const infoPanel = document.querySelector('.sidebar')
 const titleElement = document.getElementById('parking-title')
@@ -7,8 +8,13 @@ const freeCountElement = document.querySelector('.free-count-value')
 const totalCountElement = document.querySelector('.total-count')
 const occupancyLabelElement = document.querySelector('.occupancy-label')
 const occupancyBarFillElement = document.querySelector('.occupancy-bar-fill')
+const nearbySection = document.querySelector('.nearby-section')
 const nearbyList = document.querySelector('.nearby-list')
+const sideBarForecastBtn = document.querySelector('.forecast-open')
+const foreCastContainer = document.querySelector('.forecast-container')
 const sideBarCloseBtn = document.querySelector('.sidebar-close')
+const forecastTimeBtns = document.querySelectorAll('.time-btn')
+let selectedParkingForForecast = null
 
 const WIESBADEN_COORDS = [50.082, 8.24]
 const map = L.map('map').setView(WIESBADEN_COORDS, 14)
@@ -29,13 +35,29 @@ const iconActive = L.icon({
 
 maplibreGL({ style: 'https://tiles.openfreemap.org/styles/fiord' }).addTo(map)
 
+sideBarForecastBtn.addEventListener('click', () => {
+    nearbySection.classList.toggle('active')
+    sideBarForecastBtn.classList.toggle('active')
+    foreCastContainer.classList.toggle('active')
+})
+
+forecastTimeBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+        forecastTimeBtns.forEach(button => button.classList.remove('active'))
+        btn.classList.add('active')
+        if (selectedParkingForForecast) {
+            renderChart(selectedParkingForForecast)
+        }
+    })
+})
+
 document.addEventListener('DOMContentLoaded', async () => {
     const parkingData = await getParkingData()
     console.log('Parking data:', parkingData)
     const markers = []
 
     parkingData.data.statics.forEach(parking => {
-        console.log('Parking: ', parkingData.data.statics)
+        // console.log('Parking: ', parkingData.data.statics)
         // if (!parking.location || !parking.location.coordinates) return;
         const marker = L.marker([parking.location.coordinates[0], parking.location.coordinates[1]], { icon: icon }, { id: parking.id }, { freeSpaces: parking.currentFreeSpaces }).addTo(map)
         markers.push(marker)
@@ -47,8 +69,10 @@ document.addEventListener('DOMContentLoaded', async () => {
 
             updateParkingInfo(parking)
             updateNearbyList(parkingData.data.statics, parking)
+            showForecast(parking)
         });
     })
+
 
     map.on('click', () => {
         infoPanel.classList.remove('visible')
@@ -174,4 +198,10 @@ function calculateDistance(lat1, lon1, lat2, lon2) {
     const a = Math.sin(Δφ / 2) * Math.sin(Δφ / 2) + Math.cos(φ1) * Math.cos(φ2) * Math.sin(Δλ / 2) * Math.sin(Δλ / 2);
     const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
     return R * c;
+}
+
+function showForecast(parking) {
+    console.log(`Showing forecast for parking ID: ${parking.id}`)
+    selectedParkingForForecast = parking
+    renderChart(parking)
 }

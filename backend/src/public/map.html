@@ -20,6 +20,7 @@
             rel="stylesheet"
             href="https://unpkg.com/maplibre-gl@6.21.0/dist/maplibre-gl.css"
         />
+        <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.4/dist/chart.umd.min.js"></script>
         <script type="importmap">
             {
                 "imports": {
@@ -44,7 +45,7 @@
                 </div>
                 <div class="btn-wrapper">
                     <button
-                        class="forecast-open sidebar-btn active"
+                        class="forecast-open sidebar-btn"
                         type="button"
                         aria-label="Prognose öffnen"
                         title="Prognose starten"
@@ -101,19 +102,21 @@
                         Auslastung der nächsten Stunden
                     </h2>
                     <p class="forecast-text">
-                        Prognose basiert auf historischen Daten.
+                        Aktuelle Uhrzeit: <span class="current-time"></span>
                     </p>
                 </div>
                 <div class="time-btns">
                     <button class="time-btn time-first active">1 Std.</button>
                     <button class="time-btn time-second">3 Std.</button>
                     <button class="time-btn time-third">6 Std.</button>
-                    <button class="close"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.4,19L5,17.6L10.6,12L5,6.4L6.4,5L12,10.6L17.6,5L19,6.4L13.4,12L19,17.6L17.6,19L12,13.4L6.4,19Z"/></svg></button>
                 </div>
-                <div class="chart-container"></div>
+                <div class="chart-container">
+                    <div class="loader"></div>
+                    <canvas id="timeChart"></canvas>
+                </div>
             </section>
 
-            <section class="nearby-section" style="display: none;" aria-labelledby="nearby-title">
+            <section class="nearby-section active" aria-labelledby="nearby-title">
                 <h3 id="nearby-title">In der Nähe</h3>
                 <ul class="nearby-list">
                     <li class="nearby-card">
