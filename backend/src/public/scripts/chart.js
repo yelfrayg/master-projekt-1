@@ -39,9 +39,6 @@ export async function renderChart(parking) {
         const selectedHours = Number.parseInt(activeRange, 10)
         const forecastLength = (Number.isFinite(selectedHours) && selectedHours > 0 ? selectedHours : 1) * 4
         const forecast = result.data.slice(0, forecastLength)
-        const currentFreeSpaces = Number.isFinite(parking.currentFreeSpaces)
-            ? Math.round(Math.max(0, Math.min(parking.capacity, parking.currentFreeSpaces)))
-            : null
         const freeSpaces = forecast.map((entry) => {
             if (
                 !Number.isFinite(entry.avgOccupancy) ||
@@ -58,12 +55,12 @@ export async function renderChart(parking) {
         new Chart(canvas, {
             type: 'bar',
             data: {
-                labels: [timeLabel, ...forecast.map((entry) => entry.time)],
+                labels: forecast.map((entry) => entry.time),
                 datasets: [
                     {
                         label: 'Freie Parkplätze',
-                        data: [currentFreeSpaces, ...freeSpaces],
-                        backgroundColor: [currentFreeSpaces, ...freeSpaces].map((spaces) =>
+                        data: freeSpaces,
+                        backgroundColor: freeSpaces.map((spaces) =>
                             spaces === null
                                 ? '#64748b'
                                 : colorByOccupancyRate(

@@ -57,6 +57,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     const markers = []
 
     parkingData.data.statics.forEach(parking => {
+        // console.log('Parking: ', parkingData.data.statics)
+        // if (!parking.location || !parking.location.coordinates) return;
         const marker = L.marker([parking.location.coordinates[0], parking.location.coordinates[1]], { icon: icon }, { id: parking.id }, { freeSpaces: parking.currentFreeSpaces }).addTo(map)
         markers.push(marker)
         marker.on("click", async () => {
@@ -71,12 +73,12 @@ document.addEventListener('DOMContentLoaded', async () => {
         });
     })
 
+
     map.on('click', () => {
         infoPanel.classList.remove('visible')
         document.title = 'Karte'
         markers.forEach(marker => marker.setIcon(icon))
     })
-
     sideBarCloseBtn.addEventListener('click', () => {
         infoPanel.classList.remove('visible')
         document.title = 'Karte'
