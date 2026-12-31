@@ -4,6 +4,6 @@ import { getParkingData, getParkingDynamics } from "../controllers/parkingContro
 const router = Router();
 
 router.get("/parking", getParkingData);
-router.get("/parking/d/:id", getParkingDynamics);
+router.get("/parking/d/:id/:time", getParkingDynamics);
 
 export default router;

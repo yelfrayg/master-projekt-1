@@ -69,7 +69,7 @@ body {
             width 0.3s ease-in-out,
             background-color 0.3s ease-in-out;
 
-        background-color: #f2c94c; /* Yellow color for medium occupancy */
+        background-color: #f5a623; /* Yellow color for medium occupancy */
     }
 
     &.high {
@@ -194,7 +194,7 @@ body {
         background: #49c58b;
     }
     &.medium {
-        background: #f2c94c;
+        background: #f5a623;
     }
     &.high {
         background: #f2675e;

@@ -1,63 +1,102 @@
 const canvas = document.getElementById('timeChart')
 const currentTimeElement = document.querySelector('.current-time')
+let chartRequestId = 0
 
-export function renderChart(parking) {
-    Chart.getChart(canvas)?.destroy()
+export async function renderChart(parking) {
+    const requestId = ++chartRequestId
 
-    const now = new Date()
-    const roundedMinutes = Math.floor(now.getMinutes() / 15) * 15
-    now.setMinutes(roundedMinutes)
-    now.setSeconds(0, 0)
+    try {
+        Chart.getChart(canvas)?.destroy()
 
-    const timeLabel = now.toLocaleTimeString('de-DE', {
-        hour: '2-digit',
-        minute: '2-digit'
-    })
-    const hasCurrentValue = Number.isFinite(parking?.currentFreeSpaces) &&
-        Number.isFinite(parking?.capacity) &&
-        parking.capacity > 0
-    const freeSpaces = hasCurrentValue
-        ? Math.round(Math.max(0, Math.min(parking.currentFreeSpaces, parking.capacity)))
-        : null
-    const occupancyRate = hasCurrentValue
-        ? (parking.capacity - freeSpaces) / parking.capacity * 100
-        : null
+        if (!parking?.id || !Number.isFinite(parking.capacity) || parking.capacity <= 0) {
+            throw new Error('Invalid parking data')
+        }
 
-    currentTimeElement.textContent = hasCurrentValue ? timeLabel : 'Keine aktuellen Daten'
+        const now = new Date()
+        const roundedMinutes = Math.floor(now.getMinutes() / 15) * 15
+        now.setMinutes(roundedMinutes)
+        now.setSeconds(0, 0)
 
-    new Chart(canvas, {
-        type: 'bar',
-        data: {
-            labels: [timeLabel],
-            datasets: [
-                {
-                    label: 'Freie Parkplätze',
-                    data: [freeSpaces],
-                    backgroundColor: hasCurrentValue
-                        ? colorByOccupancyRate(occupancyRate)
-                        : '#64748b',
-                    borderWidth: 0,
-                    borderRadius: 6
-                }
-            ]
-        },
-        options: {
-            responsive: true,
-            plugins: {
-                legend: { display: true }
+        const timeLabel = now.toLocaleTimeString('de-DE', {
+            hour: '2-digit',
+            minute: '2-digit'
+        })
+
+        const response = await fetch(
+            `/api/parking/d/${encodeURIComponent(parking.id)}/${encodeURIComponent(timeLabel)}`
+        )
+        if (!response.ok) {
+            throw new Error(`Failed to fetch parking dynamics: ${response.status}`)
+        }
+
+        const result = await response.json()
+        if (!Array.isArray(result?.data)) {
+            throw new Error('Invalid parking dynamics response')
+        }
+        if (requestId !== chartRequestId) return
+
+        const activeRange = document.querySelector('.time-btn.active')?.textContent ?? '1'
+        const selectedHours = Number.parseInt(activeRange, 10)
+        const forecastLength = (Number.isFinite(selectedHours) && selectedHours > 0 ? selectedHours : 1) * 4
+        const forecast = result.data.slice(0, forecastLength)
+        const currentFreeSpaces = Number.isFinite(parking.currentFreeSpaces)
+            ? Math.round(Math.max(0, Math.min(parking.capacity, parking.currentFreeSpaces)))
+            : null
+        const freeSpaces = forecast.map((entry) => {
+            if (
+                !Number.isFinite(entry.avgOccupancy) ||
+                !Number.isFinite(entry.count) ||
+                entry.count <= 0
+            ) {
+                return null
+            }
+            return Math.max(0, Math.min(parking.capacity, parking.capacity - entry.avgOccupancy))
+        })
+
+        currentTimeElement.textContent = timeLabel
+
+        new Chart(canvas, {
+            type: 'bar',
+            data: {
+                labels: [timeLabel, ...forecast.map((entry) => entry.time)],
+                datasets: [
+                    {
+                        label: 'Freie Parkplätze',
+                        data: [currentFreeSpaces, ...freeSpaces],
+                        backgroundColor: [currentFreeSpaces, ...freeSpaces].map((spaces) =>
+                            spaces === null
+                                ? '#64748b'
+                                : colorByOccupancyRate(
+                                    (parking.capacity - spaces) / parking.capacity * 100
+                                )
+                        ),
+                        borderWidth: 0,
+                        borderRadius: 6
+                    }
+                ]
             },
-            scales: {
-                x: {
-                    title: { display: true, text: 'Uhrzeit' }
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { display: true }
                 },
-                y: {
-                    beginAtZero: true,
-                    max: hasCurrentValue ? parking.capacity : undefined,
-                    title: { display: true, text: 'Freie Parkplätze' }
+                scales: {
+                    x: {
+                        title: { display: true, text: 'Uhrzeit' }
+                    },
+                    y: {
+                        beginAtZero: true,
+                        max: parking.capacity,
+                        title: { display: true, text: 'Freie Parkplätze' }
+                    }
                 }
             }
-        }
-    });
+        });
+    } catch (error) {
+        if (requestId !== chartRequestId) return
+        console.error('Error rendering chart:', error)
+        currentTimeElement.textContent = 'Prognose nicht verfügbar'
+    }
 }
 
 function colorByOccupancyRate(rate) {
